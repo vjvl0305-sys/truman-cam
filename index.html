@@ -506,10 +506,19 @@ body > main { position: relative; z-index: 1; }
 .zone.off { background: repeating-linear-gradient(135deg, var(--tm-color-sky-light) 0 4px, transparent 4px 9px); color: var(--tm-text-sub); }
 .zone.here { background: var(--tm-color-ink); color: var(--tm-color-cream); border-color: var(--tm-color-ink); }
 .zone.here b { color: var(--tm-color-cream); }
-.zone.here::after { content: ""; position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--tm-color-rec);
-  animation: tm-rec-blink var(--tm-dur-rec-blink) var(--tm-ease-cut) infinite; }
+.zone.here::after { content: "T-07"; position: absolute; top: 6px; right: 6px; padding: 1px 5px; font: 700 11px / 1.4 var(--tm-font-doc-number); letter-spacing: 0.04em; color: var(--tm-color-cream); background: var(--tm-color-rec); }
 .map-legend { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; }
-.map-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--tm-color-rec); }
+.map-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--tm-color-rec); flex: none; }
+.map-legend.waiting i { background: var(--tm-text-sub); }
+.map-legend.waiting b { font-weight: 400; color: var(--tm-text-sub); }
+/* 12장 타임어택 카운트다운 (메시지 알림·미션 카드) */
+.timer { margin-top: 14px; font: 700 18px / 1.3 var(--tm-font-doc-number); letter-spacing: 0.04em; color: var(--tm-color-rec); }
+.timer.over { color: var(--tm-text-sub); }
+.mission-card .timer { margin-top: 10px; font-size: 16px; }
+/* 14장 주민들의 수상한 대화 (글자만) */
+.talk-lines { margin: 0; padding: 16px; list-style: none; display: grid; gap: 12px; font: 400 22px / 1.35 var(--tm-font-title-ko); }
+.talk-lines li::before { content: "“ "; color: var(--tm-text-sub); }
+.talk-lines li::after { content: " ”"; color: var(--tm-text-sub); }
 
 /* 미션 */
 .mission-card { margin-top: 14px; }
@@ -637,6 +646,7 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--tm-color
 .side .pair { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .side .pair button { min-height: 38px; text-align: left; }
 .side .cctv-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.side .cctv-row .stack { display: grid; gap: 8px; }
 .side .cctv-row img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border: var(--tm-stroke-rule) solid var(--tm-rule); filter: var(--tm-photo-filter); }
 .side .state { font-size: 15px; color: var(--tm-text-sub); }
 .release-line b { font: 400 40px / 1 var(--tm-font-agency-en); color: var(--tm-accent); }
@@ -708,6 +718,7 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--tm-color
         <div class="sh-band"><span class="tm-agency">SEAHAVEN</span><span class="sh-band-lines"></span></div>
         <h1 class="msg" data-bind="message"></h1>
       </div>
+      <p class="timer" data-timer></p>
       <p class="sh-note" data-bind="messageNote"></p>
     </div>
     <div data-kind="log">
@@ -723,6 +734,15 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--tm-color
       <div class="sh-photo cctv-photo"><img alt="마을 CCTV 화면 (얼굴이 보이지 않는 뒷모습)" data-cctv><i class="noise"></i><i class="scanlines"></i><i class="cctv-corners"></i><span class="timecode" data-bind="cctvStamp"></span></div>
       <p class="cctv-caption" data-bind="cctvCaption"></p>
       <p class="sh-note"><span data-bind="cctvNote"></span><br><small>예시 이미지 · 실제 촬영 아님</small></p>
+    </div>
+    <div data-kind="talk">
+      <p class="sh-eyebrow tm-label rec" data-bind="talkEyebrow"></p>
+      <div class="sh-form msg-form">
+        <div class="sh-band"><span class="tm-agency">SEAHAVEN</span><span class="sh-band-lines"></span></div>
+        <ul class="talk-lines" data-bind-list="talkLines"></ul>
+      </div>
+      <p class="cctv-caption" data-bind="talkPlace"></p>
+      <p class="sh-note" data-bind="talkNote"></p>
     </div>
     <button class="sh-btn" data-act="ack" data-bind="ackLabel">확인</button>
   </section>
@@ -750,8 +770,8 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--tm-color
         <div class="zone" data-zone="7"></div>
         <div class="zone off" data-zone="8"></div>
       </div>
-      <p class="map-legend"><i></i>현재 구역 <b data-bind="zoneName"></b></p>
-      <p class="sh-note">모형 표시입니다. 실제 위치는 추적하지 않고, 다른 주민의 위치도 보여 주지 않습니다.</p>
+      <p class="map-legend"><i></i><span data-bind="mapLabel"></span> <b data-bind="zoneName"></b></p>
+      <p class="sh-note">T-07의 위치만 15분 로그를 따라 바뀌는 모형 표시입니다. 내 위치와 다른 주민의 위치는 보여 주지 않고, 실제 위치도 추적하지 않습니다.</p>
     </div>
     <div data-tab="mission" hidden>
       <p class="sh-eyebrow tm-label">MISSION / 지금 미션</p>
@@ -806,6 +826,10 @@ const SCENARIO = {
   messageZone: 3,                      // 메시지 미션이 가리키는 구역 (ZONES 번호)
   messageNote: '부탁은 선택입니다. 지나쳐도 되고, 사지 않아도 됩니다.',
   missionNote: '선택입니다. 지나쳐도 되고, 사지 않아도 됩니다.',
+  // 12장 '상점에서의 타임어택 미션': 메시지를 받은 순간부터 이 초만큼 카운트다운. 0이 되어도 벌칙 없음('시간 종료'만 표시)
+  messageLimit: 180,
+  timerLabel: '남은 시간',
+  timerEnd: '시간 종료 · 벌칙은 없습니다',
 
   // 7장 구역 (북 → 남)
   zones: ['전입신고소', '광장 · 주택가', '상점 · 카페 거리', '굿즈샵', '엘리베이터 뒤 대기실', '지하실 창고', '메가박스 상영관', '관제실'],
@@ -819,7 +843,7 @@ const SCENARIO = {
 
   // 12장 15분 기록 + 3차(사용자 결정 2026-12-06). needs = 그 구간이 보이려면 필요한 관제실 발행(log1·log2·log3·cctv).
   // 15분 로그 발행 버튼 수 = log 구간 수. mine = 내 활동(본인만), truman = 트루먼 활동(전원 같은 알림).
-  // truman: [] = 알림 없음, null = 진행 중 구간. zone = 그 구간 뒤 지도에서 강조할 구역
+  // truman: [] = 알림 없음, null = 진행 중 구간. zone = 그 로그가 오면 지도에 표시할 T-07 위치
   blocks: [
     { time: '14:15–14:30', needs: null, mine: { id: 'r0', text: '전입신고소 · 주민 등록증 발급' }, truman: [] },
     { time: '14:30–14:45', needs: 'log1', zone: 3, mine: { id: 'r1', text: '편의점 · 꼬북칩 추천 받음' }, truman: ['T-07 편의점 · 추천 받음', 'T-03 카페 거리'] },
@@ -838,11 +862,24 @@ const SCENARIO = {
   code: '7AK29Q',
   wrongHint: '다른 기록을 더 비교해 보세요.',
   releasedTitle: ['T-07 트루먼이', '해제되었습니다'],
-  newMission: '아까 들은 추천을, 이번엔 내가',
-  newMissionRole: '역할 · 관찰자 쪽 주민',
-  newMissionNote: '들은 추천을 다른 주민에게 건네 보세요. 하지 않아도 됩니다.',
+  // 15장 (사용자 덱 수정 12/6): 아래 띠 '역할 전환 · 나에게 건넸던 연출을, 이번엔 내가'
+  newMission: '나에게 건넸던 연출을, 이번엔 내가',
+  newMissionRole: '역할 전환 · 관찰자 쪽 주민',
+  newMissionNote: '내가 받았던 것처럼, 다른 주민에게 추천을 건네 보세요. 하지 않아도 됩니다.',
 
-  // 단독 모드(공개 배포본 deploy/, 관제실 없음): 발급 뒤 first초에 메시지, 이어서 gap초마다 로그 1·2·3차 → CCTV.
+  // 14장 세 번째 단서 '주민들의 수상한 대화' (CCTV 다음 알림, 글자만). 정체는 밝히지 않는다: T-07·트루먼이라는 말을 쓰지 않는다
+  talk: {
+    eyebrow: 'OVERHEARD / 지나가다 들린 대화',
+    place: '③ 상점 · 카페 거리 앞',
+    lines: ['들었어? 아까 그 사람, 편의점에서 또 추천받았대.', '쉿, 저기 온다.'],
+    note: '누구 이야기인지는 알려 주지 않습니다.',
+  },
+
+  // 8장 '트루먼의 현재 위치': 지도에는 T-07 위치만 (가장 최근 15분 로그의 T-07 장소). 내 위치·다른 주민은 표시하지 않는다
+  mapLabel: 'T-07 현재 위치',
+  mapWaiting: '첫 15분 로그가 오면 표시됩니다',
+
+  // 단독 모드(공개 배포본 deploy/, 관제실 없음): 발급 뒤 first초에 메시지, 이어서 gap초마다 로그 1·2·3차 → CCTV → 주민 대화.
   // '다음 장면'을 누르면 다음 알림이 바로 오고, 그 뒤 gap초를 다시 센다. 고친 뒤: node 04_app/build-deploy.mjs
   solo: {
     first: 60,
@@ -866,10 +903,13 @@ function visibleBlocks({ logs = 0, cctv = false }) {
 // 연출된 기록 하나마다 코드가 (코드 길이 ÷ 기록 수)자리씩 열린다: 6자리·3개 → 7A → 7AK2 → 7AK29Q
 const codeFor = (picks) => CODE.slice(0, (CODE.length / STAGED.length) * Math.min(picks, STAGED.length));
 
-// 지도에서 강조할 현재 구역 (모형 — 실제 위치 추적 없음): 전입신고소 → 메시지 구역 → 마지막 로그 구간의 구역
-function currentZone({ messages = [], logs = 0 }) {
-  const last = visibleBlocks({ logs }).findLast((b) => b.zone);
-  return last ? last.zone : messages.length ? SCENARIO.messageZone : 1;
+// 지도의 T-07 현재 위치 (모형 — 실제 위치 추적 없음): 가장 최근 15분 로그의 구역, 로그 전에는 null(표시 없음)
+const trumanZone = ({ logs = 0 }) => visibleBlocks({ logs }).findLast((b) => b.zone)?.zone ?? null;
+
+// 12장 타임어택: 메시지를 받은 뒤 지난 ms → '남은 시간 02:59' / 0이 되면 '시간 종료'
+function timerText(elapsedMs) {
+  const left = Math.max(0, Math.ceil(SCENARIO.messageLimit - elapsedMs / 1000));
+  return left ? `${SCENARIO.timerLabel} ${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}` : SCENARIO.timerEnd;
 }
 
 // 가상 주민 등록증 번호 (실제 주민번호 형식과 겹치지 않게 'SH-' + 6자리)
@@ -894,12 +934,12 @@ class ShowError extends Error {
   constructor(code, message) { super(message); this.code = code; }
 }
 
-// 관제실 버튼이 진행을 정한다 (시간이 아니라 버튼): 메시지 → 15분 로그 1·2·3차 → CCTV 사진 (순서는 로그 차수만 강제).
+// 관제실 버튼이 진행을 정한다 (시간이 아니라 버튼): 메시지 → 15분 로그 1·2·3차 → CCTV 사진 → 주민 대화 (순서는 로그 차수만 강제).
 // 관객은 자기 기록에서 연출된 기록을 골라 코드를 연다. 결말·투표·집계 입력은 없다.
 function createShow({ mint, now = Date.now, rand = Math.random } = {}) {
   const people = new Map();  // token → { no, entered, picks, hint, seen }
   const used = new Set();
-  let messages = [], logs = [], cctv = null, nextId = 0, round = 0, fakes = [];
+  let messages = [], logs = [], cctv = null, talk = null, nextId = 0, round = 0, fakes = [];
   const isActive = (p) => now() - p.seen < 60_000;
   const bad = (message) => { throw new ShowError(400, message); };
   const conflict = (message) => { throw new ShowError(409, message); };
@@ -907,7 +947,7 @@ function createShow({ mint, now = Date.now, rand = Math.random } = {}) {
 
   const view = (p) => ({
     no: p.no, phase: p.entered ? 'app' : 'id', round,
-    messages, logs, cctv,
+    messages, logs, cctv, talk,
     picks: [...p.picks], code: codeFor(p.picks.length), released: released(p), hint: p.hint,
   });
 
@@ -968,8 +1008,12 @@ function createShow({ mint, now = Date.now, rand = Math.random } = {}) {
           if (cctv) conflict('CCTV 사진은 이미 보냈습니다.');
           cctv = { id: ++nextId };
           break;
+        case 'talk':  // 14장 세 번째 단서: 주민들의 수상한 대화
+          if (talk) conflict('대화 알림은 이미 보냈습니다.');
+          talk = { id: ++nextId };
+          break;
         case 'reset':
-          messages = []; logs = []; cctv = null; round++;
+          messages = []; logs = []; cctv = null; talk = null; round++;
           for (const p of people.values()) { p.picks = []; p.hint = null; }
           break;
         default: bad('지원하지 않는 관제실 동작입니다.');
@@ -981,7 +1025,7 @@ function createShow({ mint, now = Date.now, rand = Math.random } = {}) {
       ...fakes.map((no) => ({ no, fake: true })),
     ];
     return { real: active.length, fake: fakes.length, tiles, released: active.filter(released).length,
-      feed: { message: messages.at(-1)?.text ?? null, logs: logs.length, cctv: !!cctv }, round };
+      feed: { message: messages.at(-1)?.text ?? null, logs: logs.length, cctv: !!cctv, talk: !!talk }, round };
   }
   return { join, audience, control };
 }
@@ -1009,12 +1053,12 @@ async function request(path, token, action) {
 
 (() => {
 // 단독 모드(공개 배포본 deploy/index.html 전용): 관제실 대신 이 폰 안의 createShow()가 진행한다.
-// 발급 뒤 SCENARIO.solo.first초에 메시지, 이어서 gap초마다 15분 로그 1·2·3차 → CCTV. '다음 장면'은 다음 알림을 바로 보낸다.
+// 발급 뒤 SCENARIO.solo.first초에 메시지, 이어서 gap초마다 15분 로그 1·2·3차 → CCTV → 주민 대화. '다음 장면'은 다음 알림을 바로 보낸다.
 // 상태는 이 페이지 메모리에만 있다 (새로고침 = 처음부터). 외부 요청 없음.
 
 const show = createShow({ mint: () => Math.random().toString(16).slice(2) });
 useLocal(show);
-const steps = [{ type: 'message', text: MESSAGE }, ...Array.from({ length: LOG_COUNT }, (_, i) => ({ type: 'log', n: i + 1 })), { type: 'cctv' }];
+const steps = [{ type: 'message', text: MESSAGE }, ...Array.from({ length: LOG_COUNT }, (_, i) => ({ type: 'log', n: i + 1 })), { type: 'cctv' }, { type: 'talk' }];
 const skip = document.querySelector('#skip');
 let done = 0, due = null;  // due: 다음 알림 시각(ms), null = 발급 전이거나 다 보냄
 
@@ -1042,6 +1086,7 @@ const store = offline ? new Map() : { get: (k) => sessionStorage.getItem(k), set
 let token = store.get(storage), s = null;
 let seen = Number(store.get(storage + '-seen') ?? 0), tab = 'map', releaseSeen = false, round = null;
 let pending = false, pulling = false, generation = 0, shownPhase;
+const msgAt = new Map();  // 메시지 id → 이 단말기가 처음 받은 시각 (타임어택 카운트다운 기준)
 const t0 = Date.now();
 const LEVEL = { connect: 0, id: 0, notice: 1, app: 1, released: 3 };
 const card = root.querySelector('#idcard');
@@ -1061,10 +1106,21 @@ const paint = (name, key, build) => {
   if (el.dataset.key !== key) { el.dataset.key = key; el.replaceChildren(...build()); }
 };
 
+const timerEl = () => { const el = h('p', 'timer'); el.dataset.timer = ''; return el; };
+// 12장 타임어택: 가장 최근 메시지를 받은 뒤 SCENARIO.messageLimit초. 0이 되면 '시간 종료'만 (벌칙 없음)
+function timers() {
+  const at = msgAt.get(s?.messages.at(-1)?.id);
+  for (const el of app.querySelectorAll('[data-timer]')) {
+    const t = at ? timerText(Date.now() - at) : '';
+    if (el.textContent !== t) el.textContent = t;
+    el.classList.toggle('over', t === SCENARIO.timerEnd);
+  }
+}
+
 // 관제실이 보낸 알림(메시지·15분 로그·CCTV) 중 아직 확인하지 않은 것, 보낸 순서대로
 function queue() {
   if (!s) return [];
-  return [...s.messages.map((m) => ({ ...m, kind: 'message' })), ...s.logs.map((l) => ({ ...l, kind: 'log' })), ...(s.cctv ? [{ ...s.cctv, kind: 'cctv' }] : [])]
+  return [...s.messages.map((m) => ({ ...m, kind: 'message' })), ...s.logs.map((l) => ({ ...l, kind: 'log' })), ...(s.cctv ? [{ ...s.cctv, kind: 'cctv' }] : []), ...(s.talk ? [{ ...s.talk, kind: 'talk' }] : [])]
     .filter((e) => e.id > seen).sort((a, b) => a.id - b.id);
 }
 function phaseOf() {
@@ -1078,13 +1134,13 @@ function missions() {
   const fm = firstMission(s.no);
   const list = [{ band: 'MISSION 01 · 첫 이동', place: zoneLabel(fm.zone), text: fm.text, note: SCENARIO.firstMissionNote }];
   const msg = s.messages.at(-1);
-  if (msg) list.push({ band: '관제실 부탁', place: zoneLabel(SCENARIO.messageZone), text: msg.text, note: SCENARIO.missionNote });
+  if (msg) list.push({ band: '관제실 부탁', place: zoneLabel(SCENARIO.messageZone), text: msg.text, note: SCENARIO.missionNote, timer: true });
   if (s.released) list.push({ band: 'NEW MISSION', place: SCENARIO.newMissionRole, text: SCENARIO.newMission, note: SCENARIO.newMissionNote, hot: true });
   const [now, ...past] = list.reverse();
   return [
     h('div', 'sh-form mission-card' + (now.hot ? ' hot' : ''),
       h('div', 'sh-band', h('span', 'tm-agency', now.band), h('span', 'sh-band-lines')),
-      h('div', 'mission-body', h('p', 'mission-place tm-label', now.place), h('p', 'mission-text', ...marked(now.text)), h('p', 'mission-note', now.note))),
+      h('div', 'mission-body', h('p', 'mission-place tm-label', now.place), h('p', 'mission-text', ...marked(now.text)), now.timer && timerEl(), h('p', 'mission-note', now.note))),
     past.length && h('p', 'past-title tm-label', '지난 미션'),
     ...past.map((m) => h('p', 'past', h('span', 'tm-label', m.band), ' ', m.text)),
   ];
@@ -1123,13 +1179,16 @@ function render() {
   for (const el of app.querySelectorAll('[data-phase]')) el.hidden = el.dataset.phase !== phase;
   for (const el of app.querySelectorAll('[data-act], [data-pick], [data-go]')) if (!el.matches('.mine') || !s?.released) el.disabled = pending;
   const v = { unit: s ? '/ ' + s.no : '/ RESIDENT UNIT', no: s?.no ?? '', tc: null, messageNote: SCENARIO.messageNote,
+    mapLabel: SCENARIO.mapLabel, talkEyebrow: SCENARIO.talk.eyebrow, talkPlace: SCENARIO.talk.place, talkNote: SCENARIO.talk.note,
     cctvStamp: SCENARIO.cctv.stamp, cctvCaption: SCENARIO.cctv.caption, cctvNote: SCENARIO.cctv.note,
     clearLabel: `CODE ${CODE} / CLEAR`, released1: SCENARIO.releasedTitle[0], released2: SCENARIO.releasedTitle[1] };
   if (s) {
     const fm = firstMission(s.no);
     Object.assign(v, { fmPlace: zoneLabel(fm.zone), fmText: fm.text, payNo: `${s.no} · PAY` });
-    const zone = currentZone({ messages: s.messages, logs: s.logs.length });
-    v.zoneName = zoneLabel(zone);
+    // 8장: 지도에는 T-07 위치만 (가장 최근 15분 로그). 내 위치는 표시하지 않는다
+    const zone = trumanZone({ logs: s.logs.length });
+    v.zoneName = zone ? zoneLabel(zone) : SCENARIO.mapWaiting;
+    app.querySelector('.map-legend').classList.toggle('waiting', !zone);
     app.querySelectorAll('.zone').forEach((el) => el.classList.toggle('here', Number(el.dataset.zone) === zone));
     v.hint = s.hint === 'wrong' ? SCENARIO.wrongHint : '';
     const hits = visibleBlocks({ logs: s.logs.length }).filter((b) => b.truman?.some((t) => t.startsWith(SCENARIO.overlapCode))).length;
@@ -1142,7 +1201,7 @@ function render() {
     const e = queue()[0];
     if (phase === 'notice') {
       for (const el of app.querySelectorAll('[data-kind]')) el.hidden = el.dataset.kind !== e.kind;
-      v.ackLabel = e.kind === 'message' ? '확인' : '기록 보기';
+      v.ackLabel = e.kind === 'message' || e.kind === 'talk' ? '확인' : '기록 보기';
       if (e.kind === 'message') {
         const m = app.querySelector('[data-bind="message"]');
         if (m.dataset.key !== String(e.id)) { m.dataset.key = e.id; m.replaceChildren(...marked(e.text)); }
@@ -1152,6 +1211,7 @@ function render() {
         v.logTime = b.time;
         paint('logLines', String(e.n), () => b.truman.map((t) => h('li', null, ...marked(t))));
       }
+      if (e.kind === 'talk') paint('talkLines', 'talk', () => SCENARIO.talk.lines.map((t) => h('li', null, t)));
       if (e.kind === 'cctv') { const img = app.querySelector('[data-cctv]'); if (!img.src) img.src = SCENARIO.cctv.src; }
     }
   }
@@ -1161,11 +1221,13 @@ function render() {
     const key = el.dataset.bind;
     if (key in v && v[key] !== null && el.textContent !== v[key]) el.textContent = v[key];
   }
+  timers();
 }
 
 function apply(next) {
-  if (round !== null && next.round !== round) { releaseSeen = false; tab = 'map'; }  // 리허설 리셋
+  if (round !== null && next.round !== round) { releaseSeen = false; tab = 'map'; msgAt.clear(); }  // 리허설 리셋
   round = next.round;
+  for (const m of next.messages) if (!msgAt.has(m.id)) msgAt.set(m.id, Date.now());
   s = next;
 }
 function fail(error) {
@@ -1196,7 +1258,7 @@ app.addEventListener('click', async (e) => {
   if (act === 'ack') {
     const ev = queue()[0];
     seen = ev.id; store.set(storage + '-seen', String(seen));
-    return go(ev.kind === 'message' ? 'mission' : 'log');
+    return go({ message: 'mission', talk: 'map' }[ev.kind] ?? 'log');
   }
   if (act === 'newmission') { releaseSeen = true; return go('mission'); }
   pending = true; generation++; render();
@@ -1220,6 +1282,7 @@ setInterval(() => {
   const sec = Math.floor((Date.now() - t0) / 1000);
   const tc = [sec / 3600, (sec / 60) % 60, sec % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
   for (const el of app.querySelectorAll('[data-bind="tc"]')) el.textContent = tc;
+  timers();
 }, 1000);
 render();
 if (token) sync();
