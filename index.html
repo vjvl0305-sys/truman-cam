@@ -1,0 +1,1230 @@
+<!-- Generated with node build-deploy.mjs -->
+<!doctype html>
+<html lang="ko" data-offline="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>TRUMAN CAM</title>
+<style>
+/* 생성 파일 — 직접 고치지 말 것. tokens.json 수정 후 `python tokens_to_css.py`로 다시 생성 */
+/* source: tokens.json v2.0.0 (2026-12-05) */
+
+:root {
+  /* color */
+  --tm-color-cream: #F6F6F3;
+  --tm-color-paper: #EEEBE3;
+  --tm-color-sky: #86A8BA;
+  --tm-color-sky-pale: #DCE6EC;
+  --tm-color-sky-light: #CAD2D3;
+  --tm-color-sky-deep: #45697C;
+  --tm-color-ink: #0A0C0D;
+  --tm-color-night: #161B1D;
+  --tm-color-steel: #363D3F;
+  --tm-color-fog: #68787A;
+  --tm-color-gray-text: #4A5254;
+  --tm-color-gray-text-dark: #A8A8A7;
+  --tm-color-rec: #FC3A2F;
+  --tm-color-rec-dim: #8E1F19;
+  --tm-color-signal: #7CFF9B;
+  --tm-color-butter: #F5E1A4;
+  --tm-color-line-light: rgba(10, 12, 13, 0.15);
+  --tm-color-line-dark: rgba(246, 246, 243, 0.18);
+  /* surface (강도 0~1 = light, 2~3 = dark) */
+  --tm-surface-light-bg: var(--tm-color-cream);
+  --tm-surface-light-panel: var(--tm-color-paper);
+  --tm-surface-light-text: var(--tm-color-ink);
+  --tm-surface-light-text-sub: var(--tm-color-gray-text);
+  --tm-surface-light-rule: var(--tm-color-ink);
+  --tm-surface-light-accent: var(--tm-color-sky-deep);
+  --tm-surface-light-band: var(--tm-color-sky);
+  --tm-surface-light-button-bg: var(--tm-color-ink);
+  --tm-surface-light-button-text: var(--tm-color-cream);
+  --tm-surface-dark-bg: var(--tm-color-ink);
+  --tm-surface-dark-panel: var(--tm-color-night);
+  --tm-surface-dark-text: var(--tm-color-cream);
+  --tm-surface-dark-text-sub: var(--tm-color-gray-text-dark);
+  --tm-surface-dark-rule: var(--tm-color-steel);
+  --tm-surface-dark-accent: var(--tm-color-sky);
+  --tm-surface-dark-band: var(--tm-color-steel);
+  --tm-surface-dark-button-bg: var(--tm-color-cream);
+  --tm-surface-dark-button-text: var(--tm-color-ink);
+  /* font */
+  --tm-font-title-ko: "Black Han Sans", sans-serif;
+  --tm-font-title-ko-weight: 400;
+  --tm-font-title-ko-lh: 1.15;
+  --tm-font-title-ko-tracking: -0.02em;
+  --tm-font-agency-en: "Bebas Neue", sans-serif;
+  --tm-font-agency-en-weight: 400;
+  --tm-font-agency-en-lh: 1.0;
+  --tm-font-agency-en-tracking: 0.08em;
+  --tm-font-doc-number: "Courier Prime", monospace;
+  --tm-font-doc-number-weight: 700;
+  --tm-font-doc-number-lh: 1.1;
+  --tm-font-doc-number-tracking: 0.18em;
+  --tm-font-doc-number-tracking-number: 0.04em;
+  --tm-font-form-label-ko: "D2Coding", monospace;
+  --tm-font-form-label-ko-weight: 700;
+  --tm-font-form-label-ko-lh: 1.3;
+  --tm-font-form-label-ko-tracking: 0.02em;
+  --tm-font-body: "Pretendard", sans-serif;
+  --tm-font-body-weight: 400;
+  --tm-font-body-lh: 1.5;
+  --tm-font-body-tracking: 0em;
+  --tm-font-accent-en: "Playfair Display", serif;
+  --tm-font-accent-en-weight: 400;
+  /* size: 기본 = 앱 web px, -1080 = SNS·굿즈 px (.tm-1080 안에서는 기본 이름이 1080 값이 된다) */
+  --tm-size-display: 40px;
+  --tm-size-display-1080: 140px;
+  --tm-size-title: 32px;
+  --tm-size-title-1080: 104px;
+  --tm-size-subtitle: 22px;
+  --tm-size-subtitle-1080: 64px;
+  --tm-size-heading: 18px;
+  --tm-size-heading-1080: 48px;
+  --tm-size-heading-weight: 700;
+  --tm-size-body: 16px;
+  --tm-size-body-1080: 44px;
+  --tm-size-body-weight: 500;
+  --tm-size-caption: 13px;
+  --tm-size-caption-1080: 32px;
+  --tm-size-label: 12px;
+  --tm-size-label-1080: 26px;
+  --tm-size-form-label: 12px;
+  --tm-size-form-label-1080: 22px;
+  --tm-size-id-number: 30px;
+  --tm-size-id-number-1080: 54px;
+  --tm-size-agency: 24px;
+  --tm-size-agency-1080: 46px;
+  --tm-size-big-number: 48px;
+  --tm-size-big-number-1080: 160px;
+  --tm-size-button: 17px;
+  --tm-size-button-1080: 40px;
+  --tm-size-button-weight: 700;
+  /* spacing */
+  --tm-space-half: 4px;
+  --tm-space-1: 8px;
+  --tm-space-1-5: 12px;
+  --tm-space-2: 16px;
+  --tm-space-3: 24px;
+  --tm-space-4: 32px;
+  --tm-space-6: 48px;
+  --tm-space-8: 64px;
+  --tm-space-12: 96px;
+  --tm-safe-app-x: 20px;
+  --tm-safe-app-top: 54px;
+  --tm-safe-app-bottom: 34px;
+  --tm-safe-feed-card-x: 108px;
+  --tm-safe-feed-card-y: 96px;
+  --tm-safe-feed-card-frame-inset: 48px;
+  --tm-safe-story-x: 64px;
+  --tm-safe-story-top: 250px;
+  --tm-safe-story-bottom: 340px;
+  --tm-safe-reels-cover-visible-y-start: 240px;
+  --tm-safe-reels-cover-visible-y-end: 1680px;
+  --tm-safe-reels-cover-caption-bottom: 420px;
+  --tm-safe-screen-1920-x: 136px;
+  --tm-safe-screen-1920-y: 72px;
+  --tm-touch-min: 48px;
+  /* radius, stroke */
+  --tm-radius-form: 4px;
+  --tm-radius-form-1080: 8px;
+  --tm-radius-button: 4px;
+  --tm-radius-button-1080: 8px;
+  --tm-radius-card: 4px;
+  --tm-radius-card-1080: 8px;
+  --tm-stroke-rule: 1.5px;
+  --tm-stroke-rule-1080: 2px;
+  --tm-stroke-rule-heavy: 2px;
+  --tm-stroke-rule-heavy-1080: 2.5px;
+  --tm-stroke-fill-line: 1.5px;
+  --tm-stroke-fill-line-1080: 2px;
+  --tm-stroke-target-box: 3px;
+  --tm-stroke-target-box-1080: 3px;
+  /* cctv 0~3 (opacity 0~1, filter = CSS filter) */
+  --tm-cctv0-noise: 0;
+  --tm-cctv0-scan: 0;
+  --tm-cctv0-vignette: 0;
+  --tm-cctv0-filter: none;
+  --tm-cctv1-noise: 0.8;
+  --tm-cctv1-scan: 0.28;
+  --tm-cctv1-vignette: 0;
+  --tm-cctv1-filter: saturate(0.62) contrast(1.05) brightness(0.92);
+  --tm-cctv1-corner-color: var(--tm-color-cream);
+  --tm-cctv1-corner-len: 24px;
+  --tm-cctv1-corner-len-1080: 56px;
+  --tm-cctv1-corner-stroke: 2px;
+  --tm-cctv1-corner-stroke-1080: 4px;
+  --tm-cctv1-corner-inset: 10px;
+  --tm-cctv1-corner-inset-1080: 22px;
+  --tm-cctv2-noise: 1.0;
+  --tm-cctv2-scan: 0.45;
+  --tm-cctv2-vignette: 0.55;
+  --tm-cctv2-filter: saturate(0.25) brightness(0.7);
+  --tm-cctv2-corner-color: var(--tm-color-cream);
+  --tm-cctv2-corner-len: 32px;
+  --tm-cctv2-corner-len-1080: 96px;
+  --tm-cctv2-corner-stroke: 2px;
+  --tm-cctv2-corner-stroke-1080: 4px;
+  --tm-cctv2-corner-inset: 12px;
+  --tm-cctv2-corner-inset-1080: 48px;
+  --tm-cctv3-noise: 1.0;
+  --tm-cctv3-scan: 0.45;
+  --tm-cctv3-vignette: 0.55;
+  --tm-cctv3-filter: invert(1) saturate(0.4);
+  --tm-cctv3-corner-color: var(--tm-color-rec);
+  --tm-cctv3-glitch-dur: 600ms;
+  /* motion */
+  --tm-dur-instant: 80ms;
+  --tm-dur-fast: 180ms;
+  --tm-dur-base: 400ms;
+  --tm-dur-slide: 600ms;
+  --tm-dur-level-change: 300ms;
+  --tm-dur-rec-blink: 1000ms;
+  --tm-rec-on-ratio: 0.6;
+  --tm-dur-glitch: 600ms;
+  --tm-dur-glitch-max: 800ms;
+  --tm-dur-static: 2000ms;
+  --tm-dur-noise-step: 500ms;
+  --tm-dur-stamp-in: 240ms;
+  --tm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --tm-ease-cut: steps(1, end);
+}
+
+/* SNS·굿즈 1080px 캔버스: 부모에 .tm-1080 → 크기·괘선·모서리·꺾쇠가 1080 값으로 바뀐다 */
+.tm-1080 {
+  --tm-size-display: var(--tm-size-display-1080);
+  --tm-size-title: var(--tm-size-title-1080);
+  --tm-size-subtitle: var(--tm-size-subtitle-1080);
+  --tm-size-heading: var(--tm-size-heading-1080);
+  --tm-size-body: var(--tm-size-body-1080);
+  --tm-size-caption: var(--tm-size-caption-1080);
+  --tm-size-label: var(--tm-size-label-1080);
+  --tm-size-form-label: var(--tm-size-form-label-1080);
+  --tm-size-id-number: var(--tm-size-id-number-1080);
+  --tm-size-agency: var(--tm-size-agency-1080);
+  --tm-size-big-number: var(--tm-size-big-number-1080);
+  --tm-size-button: var(--tm-size-button-1080);
+  --tm-radius-form: var(--tm-radius-form-1080);
+  --tm-radius-button: var(--tm-radius-button-1080);
+  --tm-radius-card: var(--tm-radius-card-1080);
+  --tm-stroke-rule: var(--tm-stroke-rule-1080);
+  --tm-stroke-rule-heavy: var(--tm-stroke-rule-heavy-1080);
+  --tm-stroke-fill-line: var(--tm-stroke-fill-line-1080);
+  --tm-stroke-target-box: var(--tm-stroke-target-box-1080);
+  --tm-cctv1-corner-len: var(--tm-cctv1-corner-len-1080);
+  --tm-cctv1-corner-stroke: var(--tm-cctv1-corner-stroke-1080);
+  --tm-cctv1-corner-inset: var(--tm-cctv1-corner-inset-1080);
+  --tm-cctv2-corner-len: var(--tm-cctv2-corner-len-1080);
+  --tm-cctv2-corner-stroke: var(--tm-cctv2-corner-stroke-1080);
+  --tm-cctv2-corner-inset: var(--tm-cctv2-corner-inset-1080);
+}
+
+/* =========================================================================
+   TRUMAN SHOW : THE EXPERIENCE — brand_v2.css  (v2 A안 '시헤이븐 행정', 2026-12-05, art-director)
+   값의 원본은 tokens.json. 변수는 brand_v2_tokens.css(생성 파일)에 있고 이 파일은 그 변수만 쓴다.
+   brand.css(v1)는 그대로 있다. 규칙 설명: 디자인가이드_v2.md
+
+   [가져가는 법] 이 파일 + brand_v2_tokens.css + fonts/ + fx/ 를 같은 상대 위치로 복사하거나
+     <link rel="stylesheet" href="../01_bible/brand/brand_v2.css"> 로 직접 link.
+
+   [필수 2개]
+     1) 화면 최상위에 .tm + CCTV 강도 .cctv-0 / .cctv-1 / .cctv-2 / .cctv-3 (가이드 §4-2 매핑)
+        앱: <body class="tm cctv-0">  → 단계가 바뀌면 JS로 클래스만 교체 (단계는 올라가기만)
+     2) SNS·굿즈 1080 캔버스는 같은 요소에 .tm-1080 추가: <main class="tm cctv-1 tm-1080">
+        (.tm-1080은 .cctv-N과 같은 요소나 그 바깥에. 안쪽에 두면 꺾쇠 크기가 web 값으로 남는다)
+
+   [글자 역할]  .tm-display .tm-title .tm-subtitle (Black Han Sans) / .tm-agency (Bebas, SEAHAVEN)
+     .tm-label (Courier Prime, 영문 라벨·REC·바닥줄) / .tm-num (Courier, 번호 SH-000000)
+     .tm-form-label (D2Coding, 서식 칸 이름) / .tm-body .tm-caption (Pretendard) / .tm-big-number
+     색: .tm-sub (보조 글자) .tm-accent (강조, 밝음 sky-deep / 어둠 sky)
+
+   [서식 부품]
+     .sh-head        상단 줄 (안에 <span class="rec">TRUMAN CAM</span> — 강도 0은 sky 네모, 1+는 REC 점)
+     .sh-steps       진행 막대 (<span class="on">)
+     .sh-eyebrow     눈썹 라벨 "02 / SEAHAVEN RESIDENT ID"
+     .sh-form        서식 종이(주민 등록증 카드) = .sh-band + .sh-form-body + .sh-form-strip
+       .sh-band      기관 띠: <span class="tm-agency">SEAHAVEN</span><span class="sh-band-lines"></span>
+       .sh-form-body 사진 칸 + 칸들 2단
+       .sh-photo     사진 칸 3:4 (<img> + 효과 레이어). 강도 1의 CCTV는 이 안에서만 켜진다
+       .sh-field     번호 칸: <small>칸 이름</small><strong>SH-048213</strong> (밑 점선)
+       .sh-form-strip 바코드 + 도장 줄
+     .sh-barcode     장식 바코드 (읽히는 코드 아님)    .sh-seal  렌즈 도장 (글자 없음)
+     .sh-tag         sky 꼬리표 라벨                  .sh-note  괘선 위 안내문
+     .sh-btn         주 버튼 (직각 4px, 알약형 금지)   .sh-foot  바닥줄
+     .sh-frame       SNS 카드 바깥 괘선 틀 (1080 캔버스, 부모 position:relative)
+
+   [CCTV 효과 레이어] 부모(position:relative) 안에 빈 요소로. 투명도는 강도 클래스가 정한다.
+     <i class="noise"></i><i class="scanlines"></i><i class="vignette"></i><i class="cctv-corners"></i>
+     강도 0: 전부 안 보임 / 1: .sh-photo 안에서만 보임 / 2·3: 어디서나
+     .timecode (값 갱신은 JS) · .glitch + data-text, .is-active 동안 0.6초 1회 · .target-box (강도 3)
+     효과 레이어는 사진·배경 위에만. 글자·버튼 위에 덮지 않는다.
+   ========================================================================= */
+
+/* ---------- 1. 글꼴 (12파일, 상대경로 fonts/) ---------- */
+/* D2Coding은 파일당 4MB. 앱 로딩이 느리면 .tm-form-label을 Pretendard 500 + 0.04em으로 대체 (tokens.json web_fallback) */
+
+/* ---------- 2. CCTV 강도 0~3 (가이드 §4) ---------- */
+:root, .cctv-0, .cctv-1 {
+  --tm-bg: var(--tm-surface-light-bg); --tm-panel: var(--tm-surface-light-panel);
+  --tm-text: var(--tm-surface-light-text); --tm-text-sub: var(--tm-surface-light-text-sub);
+  --tm-rule: var(--tm-surface-light-rule); --tm-accent: var(--tm-surface-light-accent); --tm-band: var(--tm-surface-light-band);
+  --tm-btn-bg: var(--tm-surface-light-button-bg); --tm-btn-text: var(--tm-surface-light-button-text);
+  --tm-fx-noise: 0; --tm-fx-scan: 0; --tm-fx-vignette: 0; --tm-photo-filter: none; --tm-corners: none;
+}
+.cctv-2, .cctv-3 {
+  --tm-bg: var(--tm-surface-dark-bg); --tm-panel: var(--tm-surface-dark-panel);
+  --tm-text: var(--tm-surface-dark-text); --tm-text-sub: var(--tm-surface-dark-text-sub);
+  --tm-rule: var(--tm-surface-dark-rule); --tm-accent: var(--tm-surface-dark-accent); --tm-band: var(--tm-surface-dark-band);
+  --tm-btn-bg: var(--tm-surface-dark-button-bg); --tm-btn-text: var(--tm-surface-dark-button-text);
+  --tm-corners: block;
+}
+/* 강도 1: 종이는 그대로, 사진 칸 안에서만 */
+.cctv-1 .sh-photo {
+  --tm-fx-noise: var(--tm-cctv1-noise); --tm-fx-scan: var(--tm-cctv1-scan); --tm-photo-filter: var(--tm-cctv1-filter);
+  --tm-corners: block; --tm-corner-color: var(--tm-cctv1-corner-color);
+  --tm-corner-len: var(--tm-cctv1-corner-len); --tm-corner-stroke: var(--tm-cctv1-corner-stroke); --tm-corner-inset: var(--tm-cctv1-corner-inset);
+}
+.cctv-2 {
+  --tm-fx-noise: var(--tm-cctv2-noise); --tm-fx-scan: var(--tm-cctv2-scan); --tm-fx-vignette: var(--tm-cctv2-vignette); --tm-photo-filter: var(--tm-cctv2-filter);
+  --tm-corner-color: var(--tm-cctv2-corner-color);
+  --tm-corner-len: var(--tm-cctv2-corner-len); --tm-corner-stroke: var(--tm-cctv2-corner-stroke); --tm-corner-inset: var(--tm-cctv2-corner-inset);
+}
+.cctv-3 {  /* 꺾쇠 크기는 tokens에 없어 강도 2 값을 쓰고 색만 rec */
+  --tm-fx-noise: var(--tm-cctv3-noise); --tm-fx-scan: var(--tm-cctv3-scan); --tm-fx-vignette: var(--tm-cctv3-vignette); --tm-photo-filter: var(--tm-cctv3-filter);
+  --tm-corner-color: var(--tm-cctv3-corner-color);
+  --tm-corner-len: var(--tm-cctv2-corner-len); --tm-corner-stroke: var(--tm-cctv2-corner-stroke); --tm-corner-inset: var(--tm-cctv2-corner-inset);
+}
+
+/* ---------- 3. 기본·글자 ---------- */
+.tm { background: var(--tm-bg); color: var(--tm-text); font-family: var(--tm-font-body); line-height: var(--tm-font-body-lh);
+  word-break: keep-all; -webkit-font-smoothing: antialiased; transition: background-color var(--tm-dur-level-change), color var(--tm-dur-level-change); }
+.tm-display, .tm-title, .tm-subtitle { font-family: var(--tm-font-title-ko); font-weight: 400; line-height: var(--tm-font-title-ko-lh); letter-spacing: var(--tm-font-title-ko-tracking); }
+.tm-display  { font-size: var(--tm-size-display); }
+.tm-title    { font-size: var(--tm-size-title); }
+.tm-subtitle { font-size: var(--tm-size-subtitle); }
+.tm-agency, .tm-big-number { font-family: var(--tm-font-agency-en); font-weight: 400; line-height: var(--tm-font-agency-en-lh); letter-spacing: var(--tm-font-agency-en-tracking); text-transform: uppercase; }
+.tm-agency     { font-size: var(--tm-size-agency); }
+.tm-big-number { font-size: var(--tm-size-big-number); letter-spacing: 0.02em; }
+.tm-label  { font-family: var(--tm-font-doc-number); font-weight: 700; font-size: var(--tm-size-label); line-height: var(--tm-font-doc-number-lh); letter-spacing: var(--tm-font-doc-number-tracking); text-transform: uppercase; }
+.tm-num    { font-family: var(--tm-font-doc-number); font-weight: 700; font-size: var(--tm-size-id-number); line-height: var(--tm-font-doc-number-lh); letter-spacing: var(--tm-font-doc-number-tracking-number); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tm-form-label { font-family: var(--tm-font-form-label-ko); font-weight: 700; font-size: var(--tm-size-form-label); line-height: var(--tm-font-form-label-ko-lh); letter-spacing: var(--tm-font-form-label-ko-tracking); }
+.tm-body    { font-size: var(--tm-size-body); font-weight: var(--tm-size-body-weight); }
+.tm-caption { font-size: var(--tm-size-caption); }
+.tm-sub    { color: var(--tm-text-sub); }
+.tm-accent { color: var(--tm-accent); }
+
+/* ---------- 4. CCTV 유틸 (v1에서 옮김, 투명도는 강도 클래스가 정함) ---------- */
+.rec { font-family: var(--tm-font-doc-number); font-weight: 700; letter-spacing: var(--tm-font-doc-number-tracking); text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.6em; }
+.rec::before { content: ""; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--tm-color-rec); animation: tm-rec-blink var(--tm-dur-rec-blink) var(--tm-ease-cut) infinite; }
+.cctv-0 .rec::before { border-radius: 0; background: var(--tm-color-sky); animation: none; }  /* 강도 0: REC 대신 sky 네모 */
+@keyframes tm-rec-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+.timecode { font-family: var(--tm-font-doc-number); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+
+.noise, .scanlines, .vignette, .cctv-corners { position: absolute; inset: 0; pointer-events: none; }
+.noise     { background: url("noise_320.png") center / cover; opacity: var(--tm-fx-noise); animation: tm-noise var(--tm-dur-noise-step) steps(4) infinite; }
+.scanlines { background: repeating-linear-gradient(to bottom, transparent 0 3px, #000 3px 4px); opacity: var(--tm-fx-scan); }
+.vignette  { background: radial-gradient(ellipse at center, transparent 55%, #000 100%); opacity: var(--tm-fx-vignette); }
+@keyframes tm-noise { 0%, 100% { transform: none; } 25% { transform: translate(-2%, 1%); } 50% { transform: translate(1%, -2%); } 75% { transform: translate(-1%, 2%); } }
+.cctv-corners { display: var(--tm-corners); inset: var(--tm-corner-inset); --c: var(--tm-corner-color); --l: var(--tm-corner-len); --t: var(--tm-corner-stroke);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) left top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) right top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) left bottom / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) right bottom / var(--t) var(--l) no-repeat; }
+
+/* 글리치: <h1 class="glitch" data-text="TARGET FOUND">TARGET FOUND</h1>, .is-active 동안 1회 (강도 3 진입 순간만) */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.glitch.is-active::before { opacity: 0.85; color: var(--tm-color-rec); animation: tm-glitch-a var(--tm-dur-glitch) var(--tm-ease-cut) 1 both; }
+.glitch.is-active::after  { opacity: 0.85; color: var(--tm-color-sky);  animation: tm-glitch-b var(--tm-dur-glitch) var(--tm-ease-cut) 1 both; }
+.glitch.is-active { animation: tm-glitch-shake var(--tm-dur-glitch) var(--tm-ease-cut) 1; }
+@keyframes tm-glitch-a { 0% { clip-path: inset(10% 0 70% 0); transform: translate(-6px,0); } 20% { clip-path: inset(60% 0 15% 0); transform: translate(5px,0); } 40% { clip-path: inset(30% 0 45% 0); transform: translate(-3px,0); } 60% { clip-path: inset(80% 0 5% 0); transform: translate(4px,0); } 80%,100% { clip-path: inset(0 0 100% 0); transform: none; opacity: 0; } }
+@keyframes tm-glitch-b { 0% { clip-path: inset(70% 0 10% 0); transform: translate(6px,0); } 20% { clip-path: inset(20% 0 60% 0); transform: translate(-5px,0); } 40% { clip-path: inset(50% 0 30% 0); transform: translate(3px,0); } 60% { clip-path: inset(5% 0 80% 0); transform: translate(-4px,0); } 80%,100% { clip-path: inset(0 0 100% 0); transform: none; opacity: 0; } }
+@keyframes tm-glitch-shake { 0%,100% { transform: none; } 20% { transform: translate(-2px,1px); } 40% { transform: translate(2px,-1px); } 60% { transform: translate(-1px,0); } }
+.target-box { outline: var(--tm-stroke-target-box) solid var(--tm-color-rec); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .noise, .rec::before, .glitch.is-active, .glitch.is-active::before, .glitch.is-active::after { animation: none; }
+  .glitch.is-active::before, .glitch.is-active::after { opacity: 0; }
+}
+
+/* ---------- 5. 서식 부품 (기본 = 앱 web 크기, .tm-1080 안에서는 1080 크기) ---------- */
+.sh-head { display: flex; justify-content: space-between; align-items: center; height: 44px; border-bottom: var(--tm-stroke-rule) solid var(--tm-rule); }
+.sh-steps { display: flex; gap: 6px; }
+.sh-steps span { flex: 1; height: 4px; background: var(--tm-color-sky-light); }
+.sh-steps span.on { background: var(--tm-text); }
+.sh-eyebrow { color: var(--tm-accent); }
+
+.sh-form { position: relative; overflow: hidden; background: var(--tm-panel); border: var(--tm-stroke-rule-heavy) solid var(--tm-rule); border-radius: var(--tm-radius-form); }
+.sh-band { display: flex; justify-content: space-between; align-items: center; gap: var(--tm-space-2); padding: 8px 14px; background: var(--tm-band); color: var(--tm-color-ink); border-bottom: var(--tm-stroke-rule) solid var(--tm-rule); }
+.sh-band-lines { width: 90px; height: 10px; background: repeating-linear-gradient(to bottom, currentColor 0 1.5px, transparent 1.5px 4px); }
+.sh-form-body { display: grid; grid-template-columns: var(--sh-photo-w, 108px) 1fr; gap: var(--tm-space-2); padding: 18px 16px 16px; }
+.sh-form-strip { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--tm-bg); border-top: var(--tm-stroke-rule) solid var(--tm-rule); }
+
+.sh-photo { position: relative; overflow: hidden; width: var(--sh-photo-w, 108px); aspect-ratio: 3 / 4; border: var(--tm-stroke-rule) solid var(--tm-rule); background: var(--tm-color-sky-pale); }
+.sh-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--tm-photo-filter); }
+.sh-photo > .timecode { position: absolute; top: var(--tm-space-2); right: var(--tm-space-2); color: var(--tm-color-cream); font-size: var(--tm-size-label); text-shadow: 0 0 8px rgba(0, 0, 0, 0.7); }
+.cctv-2 .sh-photo, .cctv-3 .sh-photo { background: var(--tm-color-night); }
+.cctv-2 .sh-band, .cctv-3 .sh-band, .cctv-2 .sh-tag, .cctv-3 .sh-tag { color: var(--tm-color-cream); }  /* 어둠: steel 띠 위 cream 글자 */
+
+.sh-field { align-self: start; padding: 6px 0 14px; border-bottom: var(--tm-stroke-fill-line) dotted var(--tm-text); }
+.sh-field small  { display: block; color: var(--tm-text-sub); font-family: var(--tm-font-form-label-ko); font-weight: 700; font-size: var(--tm-size-form-label); line-height: var(--tm-font-form-label-ko-lh); letter-spacing: var(--tm-font-form-label-ko-tracking); }
+.sh-field strong { display: block; margin-top: var(--tm-space-1-5); font-family: var(--tm-font-doc-number); font-weight: 700; font-size: var(--tm-size-id-number); line-height: var(--tm-font-doc-number-lh); letter-spacing: var(--tm-font-doc-number-tracking-number); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.sh-barcode { width: 190px; height: 26px; color: var(--tm-text);
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 12px); }
+.sh-seal { position: relative; flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: var(--tm-accent);
+  border: var(--tm-stroke-rule-heavy) solid currentColor; transform: rotate(-12deg); opacity: 0.9; }
+.sh-seal::before { content: ""; width: 58%; height: 58%; border-radius: 50%; border: var(--tm-stroke-rule-heavy) solid currentColor; }
+.sh-seal::after  { content: ""; position: absolute; width: 20%; height: 20%; border-radius: 50%; background: currentColor; }
+
+.sh-tag  { display: inline-block; padding: 6px 12px; background: var(--tm-band); color: var(--tm-color-ink); border: var(--tm-stroke-rule) solid var(--tm-rule); }
+.sh-note { padding-top: var(--tm-space-2); border-top: var(--tm-stroke-rule) solid var(--tm-rule); color: var(--tm-text-sub); font-size: var(--tm-size-body); font-weight: 500; line-height: 1.6; }
+.sh-btn  { display: grid; place-items: center; width: 100%; min-height: max(54px, var(--tm-touch-min)); border: 0; border-radius: var(--tm-radius-button);
+  background: var(--tm-btn-bg); color: var(--tm-btn-text); font: var(--tm-size-button-weight) var(--tm-size-button) / 1 var(--tm-font-body); letter-spacing: 0.02em; cursor: pointer;
+  transition: background-color var(--tm-dur-fast) var(--tm-ease-out); }
+.sh-btn:active { background: var(--tm-color-steel); }
+.sh-foot { display: flex; justify-content: space-between; padding-top: 10px; border-top: var(--tm-stroke-rule) solid var(--tm-rule); color: var(--tm-text-sub); }
+.sh-frame { position: absolute; inset: var(--tm-safe-feed-card-frame-inset); border: var(--tm-stroke-rule) solid var(--tm-rule); pointer-events: none; }
+
+/* 1080 캔버스 부품 크기 (A_card·A_keyring 기준) */
+.tm-1080 .sh-head { height: 110px; }
+.tm-1080 .sh-band { padding: 14px 26px 12px; }
+.tm-1080 .sh-form-body { --sh-photo-w: 180px; gap: 30px; padding: 34px 30px; }
+.tm-1080 .sh-field { padding: 8px 0 16px; }
+.tm-1080 .sh-barcode { width: 220px; height: 40px; }
+.tm-1080 .sh-seal { width: 150px; height: 150px; }
+.tm-1080 .sh-tag { padding: 10px 18px; }
+.tm-1080 .sh-btn { min-height: 120px; }
+.tm-1080 .sh-foot { padding-top: 22px; }
+
+</style>
+<style>
+/* TRUMAN CAM 화면 배치. 색·글꼴·서식 부품·CCTV 강도는 brand_v2.css(01_bible/brand에서 복사, 수정 금지)가 정한다.
+   이 파일은 brand_v2.css 다음에 link 하고, 앱 화면 배치와 앱 전용 부품만 둔다. 기준: 디자인가이드_v2 §4-2, §5 */
+
+/* 앱 글꼴 (가이드 §5): D2Coding은 싣지 않는다 → 칸 이름은 Pretendard 500 + 0.04em.
+   Courier Prime·Bebas에는 한글이 없어 한글 글자는 Pretendard로 떨어지게 한다.
+   가볍게: 원본 글꼴(9MB) 대신 화면 글자만 남긴 서브셋(node subset-fonts.mjs)을 'TM …' 이름으로 싣는다.
+   brand_v2.css의 원본 @font-face 이름은 부르지 않으므로 원본 파일은 받지 않는다. 서브셋에 없는 글자는 시스템 글꼴로 떨어진다. */
+:root {
+  --tm-font-title-ko: "TM Black Han Sans", "TM Pretendard", sans-serif;
+  --tm-font-body: "TM Pretendard", sans-serif;
+  --tm-font-form-label-ko: "TM Pretendard", sans-serif;
+  --tm-font-doc-number: "TM Courier Prime", "TM Pretendard", monospace;
+  --tm-font-agency-en: "TM Bebas Neue", "TM Pretendard", sans-serif;
+}
+.sh-field small, .tm-form-label { font-weight: 500; letter-spacing: 0.04em; }
+
+@font-face { font-family: "TM Black Han Sans"; src: url("BlackHanSans-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TM Bebas Neue"; src: url("BebasNeue-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TM Courier Prime"; src: url("CourierPrime-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TM Courier Prime"; src: url("CourierPrime-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "TM Pretendard"; src: url("Pretendard-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TM Pretendard"; src: url("Pretendard-Medium.woff") format("woff"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "TM Pretendard"; src: url("Pretendard-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+/* 노이즈: 1920px 원본(2.8MB) 대신 320px 조각을 반복 */
+.noise { background-image: url("noise_320.png"); background-size: 250px 250px; background-position: 0 0; background-repeat: repeat; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--tm-color-ink); }
+body { margin: 0; min-height: 100dvh; }
+h1, h2, p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.42; cursor: default; }
+:focus-visible { outline: 2px solid var(--tm-accent); outline-offset: 3px; }
+
+/* 화면 전체 CCTV 층: 강도 2·3에서만 보인다. 글자·버튼보다 아래(배경 층) */
+.screen-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+body > main { position: relative; z-index: 1; }
+
+/* ───────── 관객 단말기 (기준 폭 390px) ───────── */
+.audience-body { background: var(--tm-bg); }
+.phone { display: flex; flex-direction: column; min-height: 100dvh; max-width: 480px; margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) var(--tm-safe-app-x) max(20px, env(safe-area-inset-bottom)); }
+.phone .sh-steps { margin-top: 16px; }
+.phone section { flex: 1; display: flex; flex-direction: column; padding-top: 24px; min-width: 0; }
+.phone .tm-title, .phone .tm-display { margin-top: 8px; overflow-wrap: anywhere; }
+.phone .id-card, .phone .msg-form { margin-top: 18px; }
+.phone .sh-note { margin-top: 18px; }
+.phone section > .sh-btn { margin-top: auto; }
+.phone section > :nth-last-child(2) { margin-bottom: 20px; }
+.phone .sh-foot { margin-top: 20px; }
+.phone .sh-head .rec, .phone .sh-head .tm-sub { white-space: nowrap; }
+.phone .sh-eyebrow.rec { gap: 0.5em; }
+.phone .sh-field strong { font-size: clamp(24px, 7.6vw, 30px); }
+.phone .sh-barcode { width: min(190px, 50%); }
+.rec-text { color: var(--tm-color-rec); font-weight: inherit; }
+
+/* 사진 칸 타임코드는 강도 1부터 (가이드 §4-1) */
+.cctv-0 .sh-photo > .timecode { display: none; }
+
+.notice { margin-top: 14px; padding: 12px 14px; background: var(--tm-panel); border: var(--tm-stroke-rule) solid var(--tm-rule);
+  border-radius: var(--tm-radius-card); color: var(--tm-text-sub); font-size: 14px; line-height: 1.6; }
+
+/* 발급 화면 첫 이동 미션 */
+.first-mission { margin-top: 14px; padding: 12px 14px 14px; border: var(--tm-stroke-rule-heavy) solid var(--tm-rule); border-left-width: 6px; border-radius: var(--tm-radius-card); }
+.first-mission .tm-label { color: var(--tm-accent); }
+.fm-place { margin-top: 6px; font-weight: 700; font-size: 15px; }
+.fm-text { margin-top: 2px; font: 400 22px / 1.25 var(--tm-font-title-ko); letter-spacing: var(--tm-font-title-ko-tracking); }
+
+/* 단말기(탭) 화면: 문서는 넘치지 않고, 내용만 안에서 스크롤 */
+.phone[data-phase="app"] { height: 100dvh; min-height: 0; padding-bottom: 0; }
+.phone[data-phase="app"] .sh-steps, .phone[data-phase="released"] .sh-steps, .phone[data-phase="notice"] .sh-steps,
+.phone:not([data-phase="connect"]):not([data-phase="id"]) .sh-foot { display: none; }
+.phone[data-phase="app"] section[data-phase="app"] { flex: 1 1 0; min-height: 0; overflow: auto; padding: 18px 0 20px; display: block; }
+.tabbar { display: none; }
+.phone[data-phase="app"] .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); flex: none;
+  margin: 0 calc(-1 * var(--tm-safe-app-x)); padding: 0 var(--tm-safe-app-x) max(8px, env(safe-area-inset-bottom));
+  border-top: var(--tm-stroke-rule-heavy) solid var(--tm-rule); background: var(--tm-bg); }
+.tabbar button { min-height: 58px; border: 0; background: none; color: var(--tm-text-sub); font-weight: 700; font-size: 15px; position: relative; }
+.tabbar button.on { color: var(--tm-text); }
+.tabbar button.on::before { content: ""; position: absolute; left: 18%; right: 18%; top: -2px; height: 4px; background: var(--tm-text); }
+
+/* 지도: 원고 7장 구역 ①~⑧, 위 = 북 */
+.map { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; padding: 30px 12px 12px;
+  background: var(--tm-color-sky-pale); border: var(--tm-stroke-rule-heavy) solid var(--tm-rule); border-radius: var(--tm-radius-form); }
+.map::before { content: ""; position: absolute; left: 50%; top: 14px; bottom: 14px; width: 10px; transform: translateX(-50%);
+  background: repeating-linear-gradient(to bottom, var(--tm-color-cream) 0 8px, transparent 8px 14px); }
+.map-n { position: absolute; top: 8px; right: 12px; font-size: 12px; }
+.map-n::after { content: " ▲"; }
+.zone { position: relative; min-height: 64px; padding: 8px 9px; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  background: var(--tm-color-cream); border: var(--tm-stroke-rule) solid var(--tm-rule); border-radius: var(--tm-radius-card);
+  font-size: 13px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.zone b { font-size: 16px; color: var(--tm-accent); }
+.zone[data-zone="1"] { grid-column: 2 / 6; min-height: 52px; }
+.zone[data-zone="2"] { grid-column: 1 / 4; min-height: 96px; }
+.zone[data-zone="3"] { grid-column: 4 / 7; min-height: 96px; }
+.zone[data-zone="4"] { grid-column: 1 / 3; }
+.zone[data-zone="5"] { grid-column: 3 / 5; }
+.zone[data-zone="6"] { grid-column: 5 / 7; }
+.zone[data-zone="7"] { grid-column: 1 / 5; min-height: 70px; }
+.zone[data-zone="8"] { grid-column: 5 / 7; min-height: 70px; }
+.zone.back { border-style: dashed; background: var(--tm-color-sky-pale); color: var(--tm-text-sub); }
+.zone.off { background: repeating-linear-gradient(135deg, var(--tm-color-sky-light) 0 4px, transparent 4px 9px); color: var(--tm-text-sub); }
+.zone.here { background: var(--tm-color-ink); color: var(--tm-color-cream); border-color: var(--tm-color-ink); }
+.zone.here b { color: var(--tm-color-cream); }
+.zone.here::after { content: ""; position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--tm-color-rec);
+  animation: tm-rec-blink var(--tm-dur-rec-blink) var(--tm-ease-cut) infinite; }
+.map-legend { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; }
+.map-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--tm-color-rec); }
+
+/* 미션 */
+.mission-card { margin-top: 14px; }
+.mission-card.hot { outline: var(--tm-stroke-target-box) solid var(--tm-color-rec); outline-offset: 3px; margin: 18px 4px 0; }
+.mission-body { padding: 16px; }
+.mission-place { color: var(--tm-accent); letter-spacing: 0.08em; }
+.mission-text { margin-top: 8px; font: 400 26px / 1.3 var(--tm-font-title-ko); letter-spacing: var(--tm-font-title-ko-tracking); overflow-wrap: anywhere; }
+.mission-note { margin-top: 12px; color: var(--tm-text-sub); font-size: 15px; font-weight: 500; }
+.past-title { margin-top: 24px; padding-bottom: 6px; border-bottom: var(--tm-stroke-rule) solid var(--tm-rule); color: var(--tm-text-sub); }
+.past { margin-top: 10px; color: var(--tm-text-sub); font-size: 15px; }
+.past .tm-label { display: block; font-size: 11px; }
+
+/* 결제 (모형) */
+.pay-card { margin-top: 16px; }
+.pay-body { padding: 16px; display: grid; gap: 14px; }
+.pay-body .sh-field strong { font-size: 34px; }
+.pay-barcode { height: 76px; background: repeating-linear-gradient(90deg, var(--tm-text) 0 3px, transparent 3px 5px, var(--tm-text) 5px 6px, transparent 6px 9px, var(--tm-text) 9px 13px, transparent 13px 15px); }
+.pay-no { text-align: center; letter-spacing: 0.3em; }
+
+/* 기록 */
+.check { margin-top: 12px; }
+.check .sh-band { padding: 6px 14px; }
+.check-sub { font-weight: 700; font-size: 13px; }
+.check-body { padding: 12px 14px; }
+.code { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; }
+.code span { display: grid; place-items: center; height: 46px; background: var(--tm-color-ink); color: var(--tm-color-cream);
+  font: 400 34px / 1 var(--tm-font-agency-en); border-bottom: 3px solid var(--tm-color-steel); }
+.code span.on { border-bottom-color: var(--tm-color-cream); }
+.check-help { margin-top: 10px; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.hint { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--tm-color-rec); font-size: 14px; font-weight: 700; }
+.hint:empty { display: none; }
+.log-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; padding-bottom: 6px; border-bottom: var(--tm-stroke-rule-heavy) solid var(--tm-rule);
+  font-size: 12px; font-weight: 700; color: var(--tm-text-sub); }
+.overlap { margin-top: 10px; color: var(--tm-color-rec); font: 400 22px / 1 var(--tm-font-title-ko); }
+.overlap:empty { display: none; }
+.blocks { margin: 0; padding: 0; list-style: none; }
+.block { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: var(--tm-stroke-rule) solid var(--tm-color-line-light); }
+.block-time { grid-column: 1 / -1; color: var(--tm-accent); font-size: 12px; letter-spacing: 0.06em; }
+.mine { display: grid; grid-template-columns: 18px 1fr; align-items: start; gap: 2px 8px; padding: 8px; text-align: left;
+  background: var(--tm-panel); border: var(--tm-stroke-rule) solid var(--tm-rule); border-radius: var(--tm-radius-card); font-size: 14px; font-weight: 700; line-height: 1.35; }
+.mine .box { width: 16px; height: 16px; margin-top: 1px; border: 2px solid var(--tm-text); border-radius: 2px; }
+.mine .thumb { grid-column: 2; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(0.4) contrast(1.05); }
+.mine em { grid-column: 2; justify-self: start; padding: 1px 6px; border: 2px solid var(--tm-color-rec); color: var(--tm-color-rec); font: 700 11px / 1.3 var(--tm-font-doc-number); letter-spacing: 0.1em; font-style: normal; transform: rotate(-4deg); }
+.mine.picked { border-color: var(--tm-color-rec); }
+.mine.picked .box { background: var(--tm-color-rec); border-color: var(--tm-color-rec); }
+.mine:disabled { opacity: 1; }
+.truman { margin: 0; padding: 8px 0 0; list-style: none; font-size: 14px; font-weight: 500; line-height: 1.4; display: grid; gap: 4px; align-content: start; }
+.truman .hit { font-weight: 700; }
+.truman .hit .rec-text { padding: 0 3px; background: var(--tm-color-rec); color: var(--tm-color-cream); }
+.truman .none { color: var(--tm-text-sub); font-size: 13px; }
+
+/* 알림 (메시지·15분 로그·CCTV) */
+.msg-form .msg { padding: 18px 16px 20px; font: 400 26px / 1.3 var(--tm-font-title-ko); letter-spacing: var(--tm-font-title-ko-tracking); overflow-wrap: anywhere; }
+.log-notice { margin: 0; padding: 16px; list-style: none; display: grid; gap: 10px; font: 400 24px / 1.25 var(--tm-font-title-ko); }
+.cctv-photo { --sh-photo-w: 100%; margin-top: 18px; aspect-ratio: 4 / 3; }
+.cctv-photo > .timecode { left: var(--tm-space-2); right: auto; }
+.cctv-caption { margin-top: 10px; font-weight: 700; }
+.sh-note small { font-size: 13px; }
+
+/* 해제 (강도 3): 같은 카드를 어둡게, 빨간 테두리 한 곳 */
+.released-title { display: block; margin-top: 10px; font-size: 76px; line-height: 0.95; letter-spacing: 0.02em; }
+.released-text { margin-top: 10px; }
+[data-phase="released"] .sh-eyebrow { color: var(--tm-text); }
+[data-phase="released"] .id-card { outline: var(--tm-stroke-target-box) solid var(--tm-color-rec); outline-offset: 4px; margin: 22px 4px 0; }
+.glitch::before, .glitch::after { white-space: pre-line; }
+.cctv-3 .screen-fx .cctv-corners { --tm-corner-len: 28px; --tm-corner-inset: 6px; --tm-corner-stroke: 3px; }
+
+.status { margin-top: 10px; color: var(--tm-text); font-size: 14px; border-left: 3px solid var(--tm-color-rec); padding-left: 10px; }
+.status:empty { display: none; }
+
+/* ───────── 관제실 (1920x1080 발표 화면, 강도 2~3) ───────── */
+.control-body { --side-w: 456px; }
+.control-body .screen-fx .cctv-corners { --tm-corner-len: 96px; --tm-corner-stroke: 3px; --tm-corner-inset: 14px; }
+.control { display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w); grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh; min-height: 640px; max-width: 1920px; margin: auto; padding: 22px 36px 28px; gap: 0 24px; }
+.control-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  padding: 8px 8px 14px; border-bottom: var(--tm-stroke-rule) solid var(--tm-rule); }
+.control-head .rec { color: var(--tm-text); font-size: 15px; }
+.control h1 { margin-top: 6px; font: 400 46px / 1 var(--tm-font-agency-en); letter-spacing: 0.06em; }
+.control h1 small { font: 400 28px var(--tm-font-title-ko); letter-spacing: 0; color: var(--tm-text-sub); margin-left: 6px; }
+.connection-box { display: grid; justify-items: end; gap: 6px; text-align: right; }
+.connection-box b { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.connection-box b::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--tm-color-signal); flex: none; }
+.connection-box .timecode { font-size: 24px; }
+
+.monitor { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding-top: 16px; }
+.monitor-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 2px 12px; }
+.count-box { display: flex; align-items: baseline; gap: 14px; }
+.count-box h2 { font-size: 20px; font-weight: 700; }
+.count-box b { color: var(--tm-accent); }
+.count-box p { font-size: 16px; }
+.demo-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; white-space: nowrap; }
+input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--tm-color-sky); margin: 0; }
+
+.grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); align-content: start; gap: 6px; }
+.tile { position: relative; min-width: 0; min-height: 66px; aspect-ratio: 16 / 9; padding: 7px 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid var(--tm-rule); font-family: var(--tm-font-doc-number); font-weight: 700;
+  background: repeating-linear-gradient(to bottom, rgba(246, 246, 243, 0.035) 0 2px, transparent 2px 4px), rgba(22, 27, 29, 0.82); }
+.tile .cam { display: flex; align-items: center; gap: 5px; font-size: 12px; letter-spacing: 0.02em; color: var(--tm-text-sub); white-space: nowrap; }
+.tile .cam::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--tm-color-signal); opacity: 0.75; }
+.tile b { font-size: 15px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tile span { font-size: 11px; letter-spacing: 0.12em; white-space: nowrap; }
+.tile span:empty { display: none; }
+.tile.real { border: 2px solid var(--tm-color-cream); }
+.tile.real .cam { color: var(--tm-text); }
+.tile.real .cam::before { opacity: 1; }
+.tile.found { outline: 3px solid var(--tm-color-rec); outline-offset: -3px; background: var(--tm-color-steel); }
+.tile.found .cam::before { background: var(--tm-color-rec); opacity: 1; }
+.empty { padding: 20px; border: 1.5px dashed var(--tm-rule); color: var(--tm-text-sub); font-size: 18px; }
+.monitor-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px;
+  border-top: var(--tm-stroke-rule) solid var(--tm-rule); color: var(--tm-text-sub); }
+.monitor-foot a { color: var(--tm-accent); }
+
+.side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; font-size: 17px; overflow: auto; }
+.side section { display: grid; gap: 8px; padding: 12px 16px 14px; background: var(--tm-panel); border: var(--tm-stroke-rule) solid var(--tm-rule); border-radius: var(--tm-radius-card); }
+.side h2 { display: flex; align-items: baseline; gap: 10px; padding-bottom: 6px; border-bottom: var(--tm-stroke-rule) solid var(--tm-rule); font-size: 20px; font-weight: 700; }
+.side h2 span { font: 700 15px var(--tm-font-doc-number); letter-spacing: 0.12em; color: var(--tm-accent); }
+.side button { min-height: 44px; padding: 0 14px; border: var(--tm-stroke-rule) solid var(--tm-text-sub); border-radius: var(--tm-radius-button);
+  background: transparent; font-size: 17px; font-weight: 700; }
+.side button:hover:not(:disabled) { border-color: var(--tm-text); }
+.side .primary { background: var(--tm-btn-bg); color: var(--tm-btn-text); border-color: var(--tm-btn-bg); }
+.side .reset { min-height: 40px; border-color: var(--tm-rule); color: var(--tm-text-sub); font-weight: 500; }
+.side textarea { width: 100%; height: 76px; resize: vertical; padding: 8px 10px; background: var(--tm-bg); border: var(--tm-stroke-rule) solid var(--tm-rule); border-radius: var(--tm-radius-card); font-size: 18px; line-height: 1.45; }
+.side label { display: inline-flex; align-items: center; gap: 8px; }
+.side .pair { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.side .pair button { min-height: 38px; text-align: left; }
+.side .cctv-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.side .cctv-row img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border: var(--tm-stroke-rule) solid var(--tm-rule); filter: var(--tm-photo-filter); }
+.side .state { font-size: 15px; color: var(--tm-text-sub); }
+.release-line b { font: 400 40px / 1 var(--tm-font-agency-en); color: var(--tm-accent); }
+.release-line span { font-size: 18px; color: var(--tm-text-sub); }
+
+/* offline.html: 관제실 + 단말기 미리보기(같은 페이지 안의 가상 단말기 1대) */
+.control.has-phone { grid-template-columns: minmax(0, 1fr) 390px var(--side-w); }
+.phone-preview { min-height: 0; display: flex; flex-direction: column; padding-top: 16px; }
+.phone-preview > .tm-label { padding-bottom: 8px; color: var(--tm-text-sub); }
+.phone-frame { position: relative; flex: 1; min-height: 0; max-height: 844px; overflow: hidden; border: 2px solid var(--tm-color-steel); border-radius: 18px; }
+.phone-frame .screen-fx { position: absolute; }
+.phone-frame .phone, .phone-frame .phone[data-phase="app"] { height: 100%; min-height: 0; overflow: auto; }
+
+@media (max-width: 1100px) {
+  .control { grid-template-columns: 1fr; grid-template-rows: auto auto auto; height: auto; padding: 16px; }
+  .grid { max-height: 45vh; }
+  .control h1 { font-size: 34px; }
+}
+
+/* deploy/ 단독 모드: 아래 구석의 작은 '다음 장면' 버튼 (build-deploy.mjs가 넣는다) */
+.skip { flex: none; align-self: flex-end; min-height: 32px; margin: 2px -4px max(0px, env(safe-area-inset-bottom)); padding: 0 4px; border: 0; background: none; color: var(--tm-text-sub); font-size: 11px; letter-spacing: 0.08em; opacity: 0.75; }
+.skip:hover, .skip:focus-visible { opacity: 1; }
+.skip[hidden] { display: none; }
+
+</style>
+</head>
+<!-- CCTV 강도(디자인가이드_v2 §4-2): connect·id = 0, app·notice = 1, released = 3. audience.mjs가 클래스만 바꾼다 -->
+<body class="tm cctv-0 audience-body">
+<!-- phone:start -->
+<div class="screen-fx" aria-hidden="true"><i class="noise"></i><i class="scanlines"></i><i class="vignette"></i><i class="cctv-corners"></i></div>
+<template id="idcard">
+  <div class="sh-form id-card">
+    <div class="sh-band"><span class="tm-agency">SEAHAVEN</span><span class="sh-band-lines"></span></div>
+    <div class="sh-form-body">
+      <div class="sh-photo"><img src="sky_sq.jpg" alt=""><i class="noise"></i><i class="scanlines"></i><i class="cctv-corners"></i><span class="timecode" data-bind="tc">00:00:00</span></div>
+      <div class="sh-field"><small>시헤이븐 · 가상 주민 번호</small><strong class="no" data-bind="no"></strong></div>
+    </div>
+    <div class="sh-form-strip"><div class="sh-barcode"></div><div class="sh-seal"></div></div>
+  </div>
+</template>
+<main class="phone" id="app">
+  <header class="sh-head tm-label"><span class="rec">TRUMAN CAM</span><span class="tm-sub" data-bind="unit">/ RESIDENT UNIT</span></header>
+  <div class="sh-steps" id="steps"><span></span><span></span></div>
+
+  <section data-phase="connect">
+    <p class="sh-eyebrow tm-label">01 / SEAHAVEN</p>
+    <h1 class="tm-title">당신은 관찰자일까요,<br>관찰당하는 쪽일까요?</h1>
+    <p class="sh-note">시헤이븐에 오신 것을 환영합니다. 이 단말기로 지도·미션·결제·기록을 보고, 관제실 메시지를 받습니다.</p>
+    <p class="notice">발표 데모입니다. 실명·연락처·위치를 받지 않고, 카메라·마이크를 사용하지 않습니다. 가상 주민 번호와 진행 상황은 이 폰에서만 처리되고 외부로 보내지 않습니다. 새로고침하면 처음부터 다시 시작합니다.</p>
+    <button class="sh-btn" data-act="issue">동의하고 주민 등록증 발급</button>
+  </section>
+
+  <section data-phase="id" hidden>
+    <p class="sh-eyebrow tm-label">02 / SEAHAVEN RESIDENT ID</p>
+    <h1 class="tm-title">주민 등록증</h1>
+    <div data-card></div>
+    <div class="first-mission">
+      <p class="tm-label">MISSION 01 · 첫 이동</p>
+      <p class="fm-place" data-bind="fmPlace"></p>
+      <p class="fm-text" data-bind="fmText"></p>
+    </div>
+    <button class="sh-btn" data-act="enter">단말기 열기</button>
+  </section>
+
+  <section data-phase="notice" hidden>
+    <div data-kind="message">
+      <p class="sh-eyebrow tm-label rec">NEW MESSAGE / 관제실</p>
+      <div class="sh-form msg-form">
+        <div class="sh-band"><span class="tm-agency">SEAHAVEN</span><span class="sh-band-lines"></span></div>
+        <h1 class="msg" data-bind="message"></h1>
+      </div>
+      <p class="sh-note" data-bind="messageNote"></p>
+    </div>
+    <div data-kind="log">
+      <p class="sh-eyebrow tm-label rec">AUTO LOG / 트루먼 활동 알림</p>
+      <div class="sh-form msg-form">
+        <div class="sh-band"><span class="tm-agency" data-bind="logTime"></span><span class="sh-band-lines"></span></div>
+        <ul class="log-notice" data-bind-list="logLines"></ul>
+      </div>
+      <p class="sh-note">15분이 끝날 때마다 모든 주민에게 같은 알림이 갑니다. 내 활동은 나만 열어 볼 수 있습니다.</p>
+    </div>
+    <div data-kind="cctv">
+      <p class="sh-eyebrow tm-label rec">CCTV / 관제실 사진</p>
+      <div class="sh-photo cctv-photo"><img alt="마을 CCTV 화면 (얼굴이 보이지 않는 뒷모습)" data-cctv><i class="noise"></i><i class="scanlines"></i><i class="cctv-corners"></i><span class="timecode" data-bind="cctvStamp"></span></div>
+      <p class="cctv-caption" data-bind="cctvCaption"></p>
+      <p class="sh-note"><span data-bind="cctvNote"></span><br><small>예시 이미지 · 실제 촬영 아님</small></p>
+    </div>
+    <button class="sh-btn" data-act="ack" data-bind="ackLabel">확인</button>
+  </section>
+
+  <section data-phase="released" hidden>
+    <p class="sh-eyebrow tm-label" data-bind="clearLabel"></p>
+    <h1 class="released-title tm-agency glitch" data-text="RELEASED">RELEASED</h1>
+    <p class="tm-title released-text"><span data-bind="released1"></span><br><span data-bind="released2"></span></p>
+    <div data-card></div>
+    <button class="sh-btn" data-act="newmission">새 미션 확인</button>
+  </section>
+
+  <section data-phase="app" hidden>
+    <div data-tab="map">
+      <p class="sh-eyebrow tm-label">MAP / SEAHAVEN</p>
+      <h1 class="tm-title">시헤이븐 맵</h1>
+      <div class="map" role="img" aria-label="시헤이븐 구역 모형 지도">
+        <span class="map-n tm-label">N</span>
+        <div class="zone" data-zone="1"></div>
+        <div class="zone" data-zone="2"></div>
+        <div class="zone" data-zone="3"></div>
+        <div class="zone" data-zone="4"></div>
+        <div class="zone back" data-zone="5"></div>
+        <div class="zone back" data-zone="6"></div>
+        <div class="zone" data-zone="7"></div>
+        <div class="zone off" data-zone="8"></div>
+      </div>
+      <p class="map-legend"><i></i>현재 구역 <b data-bind="zoneName"></b></p>
+      <p class="sh-note">모형 표시입니다. 실제 위치는 추적하지 않고, 다른 주민의 위치도 보여 주지 않습니다.</p>
+    </div>
+    <div data-tab="mission" hidden>
+      <p class="sh-eyebrow tm-label">MISSION / 지금 미션</p>
+      <div data-bind-list="missions"></div>
+    </div>
+    <div data-tab="pay" hidden>
+      <p class="sh-eyebrow tm-label">PAY / 지정 상점 결제</p>
+      <h1 class="tm-title">지정 상점 결제</h1>
+      <div class="sh-form pay-card">
+        <div class="sh-band"><span class="tm-agency">SEAHAVEN PAY</span><span class="sh-band-lines"></span></div>
+        <div class="pay-body">
+          <div class="sh-field"><small>이용액 잔액</small><strong>20,000원</strong></div>
+          <div class="pay-barcode" role="img" aria-label="샘플 바코드"></div>
+          <p class="pay-no tm-label" data-bind="payNo"></p>
+        </div>
+      </div>
+      <p class="sh-note">지정 상점에서 이 화면을 보여 주세요. 티켓에 포함된 이용액 20,000원으로 결제하고, 잔액도 여기서 확인합니다.</p>
+      <p class="notice">발표 데모 · 실제 결제는 하지 않습니다. 바코드는 읽을 수 없는 샘플입니다.</p>
+    </div>
+    <div data-tab="log" hidden>
+      <p class="sh-eyebrow tm-label">LOG / 15분 기록</p>
+      <div class="sh-form check">
+        <div class="sh-band"><span class="tm-agency">PRIVATE CHECK</span><span class="check-sub">비공개 확인</span></div>
+        <div class="check-body">
+          <div class="code" data-bind-list="code" aria-label="코드"></div>
+          <p class="check-help">내 활동에서 누군가 연출한 것 같은 기록을 고르세요. 본인만 확인합니다.</p>
+          <p class="hint" data-bind="hint"></p>
+        </div>
+      </div>
+      <div class="log-legend"><span>내 활동 · 본인만 열람</span><span>트루먼 활동 · 전원 같은 알림</span></div>
+      <p class="overlap" data-bind="overlap"></p>
+      <ol class="blocks" data-bind-list="blocks"></ol>
+    </div>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+  <nav class="tabbar" aria-label="단말기 메뉴">
+    <button data-go="map">지도</button><button data-go="mission">미션</button><button data-go="pay">결제</button><button data-go="log">기록</button>
+  </nav>
+  <footer class="sh-foot tm-label"><span>THE EXPERIENCE</span><span>/ 발표 데모</span></footer>
+  <button class="skip tm-label" id="skip" type="button" hidden>다음 장면 ›</button>
+</main>
+<script>
+'use strict';
+// TRUMAN CAM v3 시나리오 데이터 — 원고가 바뀌면 이 파일만 고친다.
+// 기준: 05_deck/원고_v4.txt 7·10~14장. 시연 전제: 접속한 모든 단말기 = 트루먼 T-07의 시점.
+// 고친 뒤: node 04_app/subset-fonts.mjs (새 글자 반영) → node 04_app/build-offline.mjs → node 04_app/test.mjs
+
+const SCENARIO = {
+  // 11장 관제실 메시지 (관제실 입력칸에 미리 들어감)
+  message: 'T-07이 편의점에 들어왔습니다. 트루먼에게 꼬북칩을 추천해 주세요.',
+  messageZone: 3,                      // 메시지 미션이 가리키는 구역 (ZONES 번호)
+  messageNote: '부탁은 선택입니다. 지나쳐도 되고, 사지 않아도 됩니다.',
+  missionNote: '선택입니다. 지나쳐도 되고, 사지 않아도 됩니다.',
+
+  // 7장 구역 (북 → 남)
+  zones: ['전입신고소', '광장 · 주택가', '상점 · 카페 거리', '굿즈샵', '엘리베이터 뒤 대기실', '지하실 창고', '메가박스 상영관', '관제실'],
+
+  // 10장 첫 이동 미션: 주민마다 다른 곳으로 흩어진다 (번호 끝자리 짝/홀)
+  firstMissions: [
+    { zone: 3, text: '상점에서 예약표를 확인하세요.' },
+    { zone: 2, text: '광장 게시판을 확인하세요.' },
+  ],
+  firstMissionNote: '놓쳐도 괜찮습니다.',
+
+  // 12장 15분 기록 + 3차(사용자 결정 2026-12-06). needs = 그 구간이 보이려면 필요한 관제실 발행(log1·log2·log3·cctv).
+  // 15분 로그 발행 버튼 수 = log 구간 수. mine = 내 활동(본인만), truman = 트루먼 활동(전원 같은 알림).
+  // truman: [] = 알림 없음, null = 진행 중 구간. zone = 그 구간 뒤 지도에서 강조할 구역
+  blocks: [
+    { time: '14:15–14:30', needs: null, mine: { id: 'r0', text: '전입신고소 · 주민 등록증 발급' }, truman: [] },
+    { time: '14:30–14:45', needs: 'log1', zone: 3, mine: { id: 'r1', text: '편의점 · 꼬북칩 추천 받음' }, truman: ['T-07 편의점 · 추천 받음', 'T-03 카페 거리'] },
+    { time: '14:45–15:00', needs: 'log2', zone: 2, mine: { id: 'r2', text: '정비 구역 → 중앙광장' }, truman: ['T-07 정비 구역 → 광장', 'T-03 서점'] },
+    { time: '15:00–15:15', needs: 'log3', zone: 3, mine: { id: 'r3', text: '카페 거리 · 음료 추천 받음' }, truman: ['T-07 카페 거리 · 추천 받음', 'T-03 광장'] },
+    { time: '15:15–15:30', needs: 'cctv', mine: { id: 'r4', text: 'CCTV 사진 수신 · 카페 출입문' }, truman: null },
+  ],
+  overlapCode: 'T-07',                 // 2차 로그부터 겹침 강조 (로그 겹침 · T-07 × 2, 3차 뒤 × 3)
+
+  // 13장 CCTV 사진 1장 (사용자 제작 어안 카페 출입문 그림 축소본, 워터마크 잘라 냄)
+  cctv: { src: 'cctv.jpg', stamp: 'CAM 03 · 15:18:42', caption: '상점 · 카페 거리 · 카페 출입문', note: '마을 CCTV 사진 한 장이 도착했습니다.' },
+
+  // 14장 비공개 확인: 연출된 기록을 고를 때마다 코드가 (코드 길이 ÷ 기록 수)자리씩 열린다.
+  // 14:30 편의점 → 7A, 14:45 정비 구역 → K2, 15:00 카페 음료 → 9Q. 오답용: 전입신고(r0)·CCTV 수신(r4)
+  staged: ['r1', 'r2', 'r3'],
+  code: '7AK29Q',
+  wrongHint: '다른 기록을 더 비교해 보세요.',
+  releasedTitle: ['T-07 트루먼이', '해제되었습니다'],
+  newMission: '아까 들은 추천을, 이번엔 내가',
+  newMissionRole: '역할 · 관찰자 쪽 주민',
+  newMissionNote: '들은 추천을 다른 주민에게 건네 보세요. 하지 않아도 됩니다.',
+
+  // 단독 모드(공개 배포본 deploy/, 관제실 없음): 발급 뒤 first초에 메시지, 이어서 gap초마다 로그 1·2·3차 → CCTV.
+  // '다음 장면'을 누르면 다음 알림이 바로 오고, 그 뒤 gap초를 다시 센다. 고친 뒤: node 04_app/build-deploy.mjs
+  solo: {
+    first: 60,
+    gap: 25,
+    skip: '다음 장면 ›',
+    notice: '발표 데모입니다. 실명·연락처·위치를 받지 않고, 카메라·마이크를 사용하지 않습니다. 가상 주민 번호와 진행 상황은 이 폰에서만 처리되고 외부로 보내지 않습니다. 새로고침하면 처음부터 다시 시작합니다.',
+  },
+};
+
+// TRUMAN CAM v3 순수 함수 (DOM 없음 — node test.mjs 로 검사). 문구·데이터는 scenario.mjs 한 곳에만 둔다.
+
+const { message: MESSAGE, code: CODE, staged: STAGED, blocks: BLOCKS, zones: ZONES, newMission: NEW_MISSION } = SCENARIO;
+const CIRCLED = ['', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+const zoneLabel = (n) => `${CIRCLED[n]} ${ZONES[n - 1]}`;
+const firstMission = (no) => SCENARIO.firstMissions[Number(String(no).at(-1)) % 2 || 0];
+
+const LOG_COUNT = BLOCKS.filter((b) => b.needs?.startsWith('log')).length;
+function visibleBlocks({ logs = 0, cctv = false }) {
+  return BLOCKS.filter((b) => !b.needs || (b.needs === 'cctv' ? !!cctv : Number(b.needs.slice(3)) <= logs));
+}
+// 연출된 기록 하나마다 코드가 (코드 길이 ÷ 기록 수)자리씩 열린다: 6자리·3개 → 7A → 7AK2 → 7AK29Q
+const codeFor = (picks) => CODE.slice(0, (CODE.length / STAGED.length) * Math.min(picks, STAGED.length));
+
+// 지도에서 강조할 현재 구역 (모형 — 실제 위치 추적 없음): 전입신고소 → 메시지 구역 → 마지막 로그 구간의 구역
+function currentZone({ messages = [], logs = 0 }) {
+  const last = visibleBlocks({ logs }).findLast((b) => b.zone);
+  return last ? last.zone : messages.length ? SCENARIO.messageZone : 1;
+}
+
+// 가상 주민 등록증 번호 (실제 주민번호 형식과 겹치지 않게 'SH-' + 6자리)
+function issueNo(rand = Math.random, taken = new Set()) {
+  let no;
+  do no = 'SH-' + String(Math.floor(rand() * 1e6)).padStart(6, '0');
+  while (taken.has(no));
+  return no;
+}
+
+function fakeAudience(n, rand = Math.random, taken = new Set()) {
+  const seen = new Set(taken);
+  return Array.from({ length: n }, () => {
+    const no = issueNo(rand, seen);
+    seen.add(no);
+    return no;
+  });
+}
+
+
+class ShowError extends Error {
+  constructor(code, message) { super(message); this.code = code; }
+}
+
+// 관제실 버튼이 진행을 정한다 (시간이 아니라 버튼): 메시지 → 15분 로그 1·2·3차 → CCTV 사진 (순서는 로그 차수만 강제).
+// 관객은 자기 기록에서 연출된 기록을 골라 코드를 연다. 결말·투표·집계 입력은 없다.
+function createShow({ mint, now = Date.now, rand = Math.random } = {}) {
+  const people = new Map();  // token → { no, entered, picks, hint, seen }
+  const used = new Set();
+  let messages = [], logs = [], cctv = null, nextId = 0, round = 0, fakes = [];
+  const isActive = (p) => now() - p.seen < 60_000;
+  const bad = (message) => { throw new ShowError(400, message); };
+  const conflict = (message) => { throw new ShowError(409, message); };
+  const released = (p) => p.picks.length === STAGED.length;
+
+  const view = (p) => ({
+    no: p.no, phase: p.entered ? 'app' : 'id', round,
+    messages, logs, cctv,
+    picks: [...p.picks], code: codeFor(p.picks.length), released: released(p), hint: p.hint,
+  });
+
+  function join() {
+    if (people.size >= 240) throw new ShowError(429, '이 리허설의 등록 한도에 도달했습니다.');
+    const no = issueNo(rand, used);
+    used.add(no);
+    const token = mint();
+    const p = { no, entered: false, picks: [], hint: null, seen: now() };
+    people.set(token, p);
+    return { token, state: view(p) };
+  }
+
+  function audience(token, action) {
+    const p = people.get(token);
+    if (!p) throw new ShowError(401, '주민 등록증을 다시 발급해 주세요.');
+    if (action) {
+      if (action.type === 'enter') p.entered = true;
+      else if (action.type === 'pick') {
+        if (!p.entered) conflict('단말기를 먼저 열어 주세요.');
+        if (released(p)) conflict('이미 해제되었습니다.');
+        const open = visibleBlocks({ logs: logs.length, cctv }).map((b) => b.mine.id);
+        if (!open.includes(action.id)) conflict('아직 없는 기록입니다.');
+        if (!STAGED.includes(action.id)) p.hint = 'wrong';
+        else { if (!p.picks.includes(action.id)) p.picks.push(action.id); p.hint = null; }
+      } else bad('지원하지 않는 관객 동작입니다.');
+    }
+    p.seen = now();
+    return view(p);
+  }
+
+  function control(action) {
+    if (action) {
+      switch (action.type) {
+        case 'demo': {
+          if (typeof action.on !== 'boolean') bad('데모 설정이 잘못되었습니다.');
+          if (action.on && !fakes.length) {
+            fakes = fakeAudience(100, rand, used);
+            for (const no of fakes) used.add(no);
+          } else if (!action.on) {
+            for (const no of fakes) used.delete(no);
+            fakes = [];
+          }
+          break;
+        }
+        case 'message': {
+          const text = typeof action.text === 'string' ? action.text.trim() : '';
+          if (!text || text.length > 240) bad('메시지는 1~240자여야 합니다.');
+          messages = [...messages.slice(-4), { id: ++nextId, text }];
+          break;
+        }
+        case 'log':
+          if (!Number.isInteger(action.n) || action.n < 1 || action.n > LOG_COUNT) bad('없는 로그 차수입니다.');
+          if (action.n !== logs.length + 1) conflict(action.n > logs.length ? `${logs.length + 1}차 로그를 먼저 발행해 주세요.` : '이미 발행한 로그입니다.');
+          logs = [...logs, { id: ++nextId, n: action.n }];
+          break;
+        case 'cctv':
+          if (cctv) conflict('CCTV 사진은 이미 보냈습니다.');
+          cctv = { id: ++nextId };
+          break;
+        case 'reset':
+          messages = []; logs = []; cctv = null; round++;
+          for (const p of people.values()) { p.picks = []; p.hint = null; }
+          break;
+        default: bad('지원하지 않는 관제실 동작입니다.');
+      }
+    }
+    const active = [...people.values()].filter(isActive);
+    const tiles = [
+      ...active.map((p) => ({ no: p.no, fake: false, picks: p.picks.length, released: released(p) })),
+      ...fakes.map((no) => ({ no, fake: true })),
+    ];
+    return { real: active.length, fake: fakes.length, tiles, released: active.filter(released).length,
+      feed: { message: messages.at(-1)?.text ?? null, logs: logs.length, cctv: !!cctv }, round };
+  }
+  return { join, audience, control };
+}
+
+// 서버 요청. offline.html(서버 없음)에서는 useLocal(show)로 같은 페이지 안의 createShow()를 쓴다.
+let local = null;
+const useLocal = (show) => { local = show; };
+
+async function request(path, token, action) {
+  if (local) {
+    const routes = { '/api/join': () => local.join(), '/api/audience': () => local.audience(token, action ?? null), '/api/control': () => local.control(action ?? null) };
+    return structuredClone(routes[path]());
+  }
+  const res = await fetch(path, {
+    method: action ? 'POST' : 'GET',
+    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(action ? { 'Content-Type': 'application/json' } : {}) },
+    body: action ? JSON.stringify(action) : undefined,
+    cache: 'no-store', signal: AbortSignal.timeout(3500),
+  });
+  if (!res.headers.get('content-type')?.includes('application/json')) throw Error('Node 데모 서버로 다시 접속해 주세요.');
+  const data = await res.json();
+  if (!res.ok) throw Object.assign(Error(data.error || '연결 오류'), { code: res.status });
+  return data;
+}
+
+(() => {
+// 단독 모드(공개 배포본 deploy/index.html 전용): 관제실 대신 이 폰 안의 createShow()가 진행한다.
+// 발급 뒤 SCENARIO.solo.first초에 메시지, 이어서 gap초마다 15분 로그 1·2·3차 → CCTV. '다음 장면'은 다음 알림을 바로 보낸다.
+// 상태는 이 페이지 메모리에만 있다 (새로고침 = 처음부터). 외부 요청 없음.
+
+const show = createShow({ mint: () => Math.random().toString(16).slice(2) });
+useLocal(show);
+const steps = [{ type: 'message', text: MESSAGE }, ...Array.from({ length: LOG_COUNT }, (_, i) => ({ type: 'log', n: i + 1 })), { type: 'cctv' }];
+const skip = document.querySelector('#skip');
+let done = 0, due = null;  // due: 다음 알림 시각(ms), null = 발급 전이거나 다 보냄
+
+function fire() {
+  show.control(steps[done++]);
+  due = done < steps.length ? Date.now() + SCENARIO.solo.gap * 1000 : null;
+  skip.hidden = due === null;
+}
+setInterval(() => {
+  if (!done && due === null && show.control(null).real) { due = Date.now() + SCENARIO.solo.first * 1000; skip.hidden = false; }
+  if (due !== null && Date.now() >= due) fire();
+}, 500);
+skip.addEventListener('click', () => { if (due !== null) fire(); });
+
+})();
+(() => {
+
+const app = document.querySelector('#app');
+const root = app.parentElement;  // index.html = body, offline.html = 미리보기 틀
+const status = app.querySelector('#status');
+const offline = document.documentElement.dataset.offline === '1';
+const demoSlot = new URLSearchParams(location.search).get('slot');
+const storage = 'truman-resident-v3' + (['a', 'b'].includes(demoSlot) ? '-' + demoSlot : '');
+const store = offline ? new Map() : { get: (k) => sessionStorage.getItem(k), set: (k, v) => sessionStorage.setItem(k, v), delete: (k) => sessionStorage.removeItem(k) };
+let token = store.get(storage), s = null;
+let seen = Number(store.get(storage + '-seen') ?? 0), tab = 'map', releaseSeen = false, round = null;
+let pending = false, pulling = false, generation = 0, shownPhase;
+const t0 = Date.now();
+const LEVEL = { connect: 0, id: 0, notice: 1, app: 1, released: 3 };
+const card = root.querySelector('#idcard');
+for (const slot of app.querySelectorAll('[data-card]')) slot.replaceWith(card.content.cloneNode(true));
+
+const h = (tag, cls, ...kids) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  el.append(...kids.filter((k) => k != null && k !== false));
+  return el;
+};
+app.querySelectorAll('.zone').forEach((el) => el.replaceChildren(h('b', null, CIRCLED[el.dataset.zone]), SCENARIO.zones[el.dataset.zone - 1]));
+// 원고 11·13장: 빨강은 'T-07'(겹치는 코드)에만
+const marked = (text) => text.split(SCENARIO.overlapCode).flatMap((part, i) => (i ? [h('b', 'rec-text', SCENARIO.overlapCode), part] : [part]));
+const paint = (name, key, build) => {
+  const el = app.querySelector(`[data-bind-list="${name}"]`);
+  if (el.dataset.key !== key) { el.dataset.key = key; el.replaceChildren(...build()); }
+};
+
+// 관제실이 보낸 알림(메시지·15분 로그·CCTV) 중 아직 확인하지 않은 것, 보낸 순서대로
+function queue() {
+  if (!s) return [];
+  return [...s.messages.map((m) => ({ ...m, kind: 'message' })), ...s.logs.map((l) => ({ ...l, kind: 'log' })), ...(s.cctv ? [{ ...s.cctv, kind: 'cctv' }] : [])]
+    .filter((e) => e.id > seen).sort((a, b) => a.id - b.id);
+}
+function phaseOf() {
+  if (!token || !s) return 'connect';
+  if (s.phase === 'id') return 'id';
+  if (s.released && !releaseSeen) return 'released';
+  return queue().length ? 'notice' : 'app';
+}
+
+function missions() {
+  const fm = firstMission(s.no);
+  const list = [{ band: 'MISSION 01 · 첫 이동', place: zoneLabel(fm.zone), text: fm.text, note: SCENARIO.firstMissionNote }];
+  const msg = s.messages.at(-1);
+  if (msg) list.push({ band: '관제실 부탁', place: zoneLabel(SCENARIO.messageZone), text: msg.text, note: SCENARIO.missionNote });
+  if (s.released) list.push({ band: 'NEW MISSION', place: SCENARIO.newMissionRole, text: SCENARIO.newMission, note: SCENARIO.newMissionNote, hot: true });
+  const [now, ...past] = list.reverse();
+  return [
+    h('div', 'sh-form mission-card' + (now.hot ? ' hot' : ''),
+      h('div', 'sh-band', h('span', 'tm-agency', now.band), h('span', 'sh-band-lines')),
+      h('div', 'mission-body', h('p', 'mission-place tm-label', now.place), h('p', 'mission-text', ...marked(now.text)), h('p', 'mission-note', now.note))),
+    past.length && h('p', 'past-title tm-label', '지난 미션'),
+    ...past.map((m) => h('p', 'past', h('span', 'tm-label', m.band), ' ', m.text)),
+  ];
+}
+
+function blocks() {
+  const overlap = s.logs.length >= 2;
+  return visibleBlocks({ logs: s.logs.length, cctv: s.cctv }).map((b) => {
+    const picked = s.picks.includes(b.mine.id);
+    const mine = h('button', 'mine' + (picked ? ' picked' : ''), h('i', 'box'),
+      h('span', null, b.mine.text), b.needs === 'cctv' && h('img', 'thumb', null), picked && h('em', null, '연출'));
+    mine.dataset.pick = b.mine.id;
+    mine.disabled = s.released;
+    if (b.needs === 'cctv') Object.assign(mine.querySelector('img'), { src: SCENARIO.cctv.src, alt: '' });
+    const truman = b.truman === null ? [h('li', 'none', '구간이 끝나면 알림')]
+      : b.truman.length ? b.truman.map((t) => h('li', overlap && t.startsWith(SCENARIO.overlapCode) ? 'hit' : null, ...marked(t)))
+      : [h('li', 'none', '알림 없음')];
+    return h('li', 'block', h('p', 'block-time tm-label', b.time), mine, h('ul', 'truman', ...truman));
+  });
+}
+
+function render() {
+  const phase = phaseOf();
+  if (phase !== shownPhase) {
+    root.classList.remove('cctv-0', 'cctv-1', 'cctv-2', 'cctv-3');
+    root.classList.add(`cctv-${LEVEL[phase]}`);
+    app.dataset.phase = phase;
+    if (phase === 'released') {  // 강도 3 진입 순간 글리치 1회
+      const g = app.querySelector('.glitch');
+      g.classList.add('is-active');
+      setTimeout(() => g.classList.remove('is-active'), 700);
+    }
+    shownPhase = phase;
+  }
+  app.querySelectorAll('#steps span').forEach((el, i) => el.classList.toggle('on', i < (phase === 'connect' ? 1 : 2)));
+  for (const el of app.querySelectorAll('[data-phase]')) el.hidden = el.dataset.phase !== phase;
+  for (const el of app.querySelectorAll('[data-act], [data-pick], [data-go]')) if (!el.matches('.mine') || !s?.released) el.disabled = pending;
+  const v = { unit: s ? '/ ' + s.no : '/ RESIDENT UNIT', no: s?.no ?? '', tc: null, messageNote: SCENARIO.messageNote,
+    cctvStamp: SCENARIO.cctv.stamp, cctvCaption: SCENARIO.cctv.caption, cctvNote: SCENARIO.cctv.note,
+    clearLabel: `CODE ${CODE} / CLEAR`, released1: SCENARIO.releasedTitle[0], released2: SCENARIO.releasedTitle[1] };
+  if (s) {
+    const fm = firstMission(s.no);
+    Object.assign(v, { fmPlace: zoneLabel(fm.zone), fmText: fm.text, payNo: `${s.no} · PAY` });
+    const zone = currentZone({ messages: s.messages, logs: s.logs.length });
+    v.zoneName = zoneLabel(zone);
+    app.querySelectorAll('.zone').forEach((el) => el.classList.toggle('here', Number(el.dataset.zone) === zone));
+    v.hint = s.hint === 'wrong' ? SCENARIO.wrongHint : '';
+    const hits = visibleBlocks({ logs: s.logs.length }).filter((b) => b.truman?.some((t) => t.startsWith(SCENARIO.overlapCode))).length;
+    v.overlap = hits >= 2 ? `로그 겹침 · ${SCENARIO.overlapCode} × ${hits}` : '';
+    paint('code', s.code, () => [...CODE].map((_, i) => h('span', i < s.code.length ? 'on' : null, s.code[i] ?? '')));
+    if (phase === 'app') {
+      paint('missions', JSON.stringify([s.no, s.messages.at(-1)?.id, s.released]), missions);
+      paint('blocks', JSON.stringify([s.logs.length, !!s.cctv, s.picks, s.released]), blocks);
+    }
+    const e = queue()[0];
+    if (phase === 'notice') {
+      for (const el of app.querySelectorAll('[data-kind]')) el.hidden = el.dataset.kind !== e.kind;
+      v.ackLabel = e.kind === 'message' ? '확인' : '기록 보기';
+      if (e.kind === 'message') {
+        const m = app.querySelector('[data-bind="message"]');
+        if (m.dataset.key !== String(e.id)) { m.dataset.key = e.id; m.replaceChildren(...marked(e.text)); }
+      }
+      if (e.kind === 'log') {
+        const b = visibleBlocks({ logs: e.n }).at(-1);
+        v.logTime = b.time;
+        paint('logLines', String(e.n), () => b.truman.map((t) => h('li', null, ...marked(t))));
+      }
+      if (e.kind === 'cctv') { const img = app.querySelector('[data-cctv]'); if (!img.src) img.src = SCENARIO.cctv.src; }
+    }
+  }
+  for (const el of app.querySelectorAll('[data-tab]')) el.hidden = el.dataset.tab !== tab;
+  for (const el of app.querySelectorAll('[data-go]')) el.classList.toggle('on', el.dataset.go === tab);
+  for (const el of app.querySelectorAll('[data-bind]')) {
+    const key = el.dataset.bind;
+    if (key in v && v[key] !== null && el.textContent !== v[key]) el.textContent = v[key];
+  }
+}
+
+function apply(next) {
+  if (round !== null && next.round !== round) { releaseSeen = false; tab = 'map'; }  // 리허설 리셋
+  round = next.round;
+  s = next;
+}
+function fail(error) {
+  if (error.code === 401) { token = null; store.delete(storage); s = null; seen = 0; }
+  status.textContent = error.code ? error.message : '연결이 불안정합니다. 같은 Wi-Fi와 접속 주소를 확인해 주세요.';
+  render();
+}
+async function sync() {
+  if (!token || pending || pulling) return;
+  pulling = true;
+  const epoch = generation;
+  try {
+    const next = await request('/api/audience', token);
+    if (epoch === generation) { apply(next); status.textContent = ''; render(); }
+  } catch (error) { if (epoch === generation) fail(error); }
+  finally { pulling = false; }
+}
+function go(next) {
+  tab = next;
+  app.querySelector('[data-phase="app"]').scrollTop = 0;
+  render();
+}
+app.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act], [data-pick], [data-go]');
+  if (!el || pending || el.disabled) return;
+  if (el.dataset.go) return go(el.dataset.go);
+  const act = el.dataset.act;
+  if (act === 'ack') {
+    const ev = queue()[0];
+    seen = ev.id; store.set(storage + '-seen', String(seen));
+    return go(ev.kind === 'message' ? 'mission' : 'log');
+  }
+  if (act === 'newmission') { releaseSeen = true; return go('mission'); }
+  pending = true; generation++; render();
+  try {
+    if (act === 'issue') {
+      seen = 0; store.set(storage + '-seen', '0');
+      const registration = await request('/api/join', null, {});
+      token = registration.token;
+      store.set(storage, token);
+      apply(registration.state);
+    } else if (act === 'enter') apply(await request('/api/audience', token, { type: 'enter' }));
+    else apply(await request('/api/audience', token, { type: 'pick', id: el.dataset.pick }));
+    status.textContent = '';
+  } catch (error) { fail(error); }
+  finally { pending = false; render(); }
+});
+setInterval(sync, 850 + Math.random() * 250);
+addEventListener('pageshow', sync);
+addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+setInterval(() => {
+  const sec = Math.floor((Date.now() - t0) / 1000);
+  const tc = [sec / 3600, (sec / 60) % 60, sec % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
+  for (const el of app.querySelectorAll('[data-bind="tc"]')) el.textContent = tc;
+}, 1000);
+render();
+if (token) sync();
+
+})();
+</script>
+</body>
+</html>
